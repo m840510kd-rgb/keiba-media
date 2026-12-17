@@ -4,6 +4,11 @@ name = "keiba-media"
 main = "worker/src/index.ts"
 compatibility_date = "2026-12-01"
 
+routes = [
+  { pattern = "keiba-hakusho.com", custom_domain = true },
+  { pattern = "www.keiba-hakusho.com", custom_domain = true },
+]
+
 [assets]
 directory = "site/dist"
 not_found_handling = "404-page"
