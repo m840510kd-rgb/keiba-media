@@ -11,12 +11,12 @@ checks:
   buyDetail: true
   priceShown: false
   tokushoho: false
-  easySignup: false
+  easySignup: true
 priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
 features:
   - 開催会場を含む全24レースの無料公開を案内している
   - 的中実績に、レース・推奨点数・推奨金額まで載せている
-  - QRコードを読み取って登録する形式
+  - LINEのQRコードを読み取って登録する形式
 recordSource: official
 trackRecord:
   - {date: 2026-12-13, race: 中山8R, betType: 3連単, hit: true, payoutYen: 3090480}

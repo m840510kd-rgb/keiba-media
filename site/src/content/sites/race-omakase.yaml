@@ -11,7 +11,7 @@ checks:
   buyDetail: false
   priceShown: false
   tokushoho: true
-  easySignup: false
+  easySignup: true
 priceNote: "有料情報の費用は調査・分析にかかる費用で、的中を約束するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
 features:
   - 中央競馬は毎週の注目レース(G1など)、地方競馬は平日に厳選3レースの無料予想を出している

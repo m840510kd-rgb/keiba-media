@@ -11,7 +11,7 @@ checks:
   buyDetail: true
   priceShown: false
   tokushoho: true
-  easySignup: false
+  easySignup: true
 priceNote: "登録は無料です。有料情報の料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
 features:
   - 毎週の無料情報を公開している
