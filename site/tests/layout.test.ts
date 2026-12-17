@@ -10,6 +10,6 @@ describe('Base layout', () => {
     expect(h).toContain('20歳未満の方は馬券を購入できません');
   });
   it('has canonical', () => {
-    expect(h).toMatch(/<link rel="canonical" href="https:\/\/keiba-katsuyo\.com\/"/);
+    expect(h).toMatch(/<link rel="canonical" href="https:\/\/keiba-hakusho\.com\/"/);
   });
 });
