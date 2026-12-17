@@ -5,8 +5,21 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "有料情報の費用は調査・分析にかかる費用で、的中を約束するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬は毎週の注目レース(G1など)、地方競馬は平日に厳選3レースの無料予想を出している
+  - 公式サイトに中央競馬の注目実績を載せている
+  - 馬券の購入代行はしていないと明記している
+  - 20歳未満の利用を断っていると明記している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-12, race: 阪神5R, hit: true, payoutYen: 4455520}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
