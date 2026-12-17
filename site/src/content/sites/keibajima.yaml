@@ -5,8 +5,42 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "有料はWESTエリアのみで、原則年間利用と案内されています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 週末のメインレースの無料予想を毎週金曜18時から公開している
+  - 無料・有料・データ分析・馬券戦略の4エリアに分けて情報をまとめている
+  - 有料はWESTエリアのみで、原則年間利用と説明している
+  - コース・血統のデータや買い方・資金配分の解説を無料で読める
+  - 実績は1レース10,000円を配分した場合の払戻金として掲載している
+  - 登録はメールアドレスでの無料会員登録(LINE登録の案内はトップに見当たらない)
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中京5R メイクデビュー中京, betType: 3連単, hit: true, payoutYen: 714950}
+  - {date: 2026-12-13, race: 中山5R メイクデビュー中山, betType: 3連単, hit: true, payoutYen: 1007800}
+  - {date: 2026-12-13, race: 中京2R 2歳未勝利, betType: 馬単, hit: true, payoutYen: 496000}
+  - {date: 2026-12-12, race: 中山12R 3歳以上2勝クラス, betType: 3連単, hit: true, payoutYen: 198000}
+  - {date: 2026-12-12, race: 阪神4R 3歳以上未勝利, betType: 馬連, hit: true, payoutYen: 241800}
+  - {date: 2026-12-12, race: 阪神2R 2歳未勝利, betType: 馬単, hit: true, payoutYen: 101000}
+  - {date: 2026-12-12, race: 阪神1R 2歳未勝利, betType: 3連単, hit: true, payoutYen: 390000}
+  - {date: 2026-12-06, race: 中京10R 志摩特別, betType: 3連単, hit: true, payoutYen: 190600}
+  - {date: 2026-12-06, race: 中京9R 栄特別, betType: 3連複, hit: true, payoutYen: 149500}
+  - {date: 2026-12-06, race: 中京3R 3歳以上1勝クラス, betType: 3連単, hit: true, payoutYen: 612650}
+  - {date: 2026-12-06, race: 中山3R 2歳未勝利, betType: 馬単, hit: true, payoutYen: 121200}
+  - {date: 2026-12-06, race: 阪神1R 2歳未勝利, betType: 馬連, hit: true, payoutYen: 171400}
+  - {date: 2026-12-05, race: 中山11R ステイヤーズステークス, betType: 馬単, hit: true, payoutYen: 130800}
+  - {date: 2026-12-05, race: 阪神3R 2歳未勝利, betType: 3連複, hit: true, payoutYen: 94100}
+  - {date: 2026-12-05, race: 中京2R 3歳以上1勝クラス, betType: 3連単, hit: true, payoutYen: 80400}
+  - {date: 2026-11-29, race: 東京10R アプローズ賞, betType: 3連複, hit: true, payoutYen: 518950}
+  - {date: 2026-11-29, race: 東京9R カトレアステークス, betType: 馬連, hit: true, payoutYen: 122200}
+  - {date: 2026-11-29, race: 京都7R 3歳以上1勝クラス, betType: 3連複, hit: true, payoutYen: 71250}
+  - {date: 2026-11-28, race: 京都10R 東山ステークス, betType: 馬単, hit: true, payoutYen: 87400}
+  - {date: 2026-11-28, race: 東京6R メイクデビュー東京, betType: 馬単, hit: true, payoutYen: 82400}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

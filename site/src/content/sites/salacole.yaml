@@ -5,8 +5,21 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "有料情報の料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬の注目レース(天皇賞秋など)の無料予想を案内している
+  - 新規登録者向けの特典があり、一部は的中後の後払いに対応していると案内している
+  - LINEのQRコードを読み取って登録する形式
+  - 馬券の購入代行はしていないと明記している
+recordSource: official
+trackRecord:
+  - {date: 2026-10-25, race: 新潟9R, hit: true, payoutYen: 1963960}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

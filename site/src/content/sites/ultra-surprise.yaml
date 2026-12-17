@@ -5,8 +5,28 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "有料情報の料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬の注目レース(朝日杯FSなど)の無料予想を案内している
+  - 的中実績はプラン名・レース・払戻金を掲載している(券種や買い目の点数は記載なし)
+  - 平日は地方競馬、土日は中央競馬の無料情報があると案内している
+  - 登録は利用規約に同意して行う形式(LINE登録の案内はトップに見当たらない)
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 阪神8R(エンペリアルクラウン), hit: true, payoutYen: 1036020}
+  - {date: 2026-12-13, race: 中山5R(Change the World), hit: true, payoutYen: 806240}
+  - {date: 2026-12-13, race: 中京2R(GOD OF LEGENDS), hit: true, payoutYen: 2261340}
+  - {date: 2026-12-12, race: 中京6R(羅生門), hit: true, payoutYen: 652600}
+  - {date: 2026-12-12, race: 中山5R(羅生門), hit: true, payoutYen: 439980}
+  - {date: 2026-12-12, race: 阪神1R(エンペリアルクラウン), hit: true, payoutYen: 702000}
+  - {date: 2026-12-06, race: 中山5R(Change the World), hit: true, payoutYen: 630120}
+  - {date: 2026-12-06, race: 中京4R(エンペリアルクラウン), hit: true, payoutYen: 880320}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
