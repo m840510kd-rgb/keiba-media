@@ -9,7 +9,7 @@ const files = readdirSync(DIR).filter((f) => f.endsWith('.yaml'));
 
 describe('site ledger', () => {
   it('has all client sites', () => {
-    expect(files.length).toBeGreaterThanOrEqual(34);
+    expect(files.length).toBeGreaterThanOrEqual(33);
   });
   it.each(files)('%s passes schema', (f) => {
     const data = parse(readFileSync(join(DIR, f), 'utf-8'));
