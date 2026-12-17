@@ -5,8 +5,26 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "情報料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 今週の注目レース(朝日杯FSなど)の無料予想を出している
+  - 中央競馬に加え、園田・門別・船橋など地方競馬の的中実績も載せている
+  - 的中実績に券種と買い目点数まで載せている
+  - 登録特典として無料で使えるプランを案内している
+recordSource: official
+trackRecord:
+  - {date: 2026-11-08, race: 東京4R, betType: 3連単, hit: true, payoutYen: 4742900}
+  - {date: 2026-11-08, race: 東京10R, betType: 3連単, hit: true, payoutYen: 2451080}
+  - {date: 2026-11-08, race: 京都11R, betType: 3連単, hit: true, payoutYen: 1626060}
+  - {date: 2026-11-08, race: 福島3R, betType: 3連単, hit: true, payoutYen: 910020}
+  - {date: 2026-11-07, race: 福島1R, betType: 3連単, hit: true, payoutYen: 3043000}
+  - {date: 2026-11-06, race: 園田10R, betType: 3連単, hit: true, payoutYen: 3594500}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
