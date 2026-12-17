@@ -71,6 +71,13 @@ const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
       .age { display:inline-block; border:1px solid var(--gold); color:var(--gold-soft); padding:2px 10px; border-radius:3px; font-size:12px; }
       @media (min-width:720px) { body { font-size:16px; } h2 { font-size:22px; } }
     </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R7XM1JYNR2"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R7XM1JYNR2');
+    </script>
   </head>
   <body>
     <div class="pr">{PR_NOTICE}</div>
