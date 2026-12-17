@@ -19,6 +19,8 @@ export function listTargets(only = []) {
     .filter((t) => t.url && (only.length === 0 || only.includes(t.slug)));
 }
 
+const TEXT_MODE = process.env.TEXT_MODE === '1';
+
 async function main() {
   const { chromium } = await import('playwright');
   mkdirSync(OUT, { recursive: true });
@@ -40,8 +42,15 @@ async function main() {
       await page.waitForTimeout(5000); // アニメーションや確認画面が落ち着くのを待つ
       const title = await page.title();
       if (/forbidden|access denied|just a moment|attention required/i.test(title)) throw new Error(`blocked: ${title}`);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 72 });
-      writeFileSync(join(OUT, `${t.slug}.jpg`), buf);
+      if (TEXT_MODE) {
+        // 紹介文の下書き用に、公式サイトの見えている文章を書き出す(画像は保存しない)
+        const text = await page.evaluate(() => document.body.innerText.replace(/\s*\n\s*/g, '\n').slice(0, 6000));
+        const alts = await page.evaluate(() => [...document.querySelectorAll('img[alt]')].map((i) => i.alt.trim()).filter(Boolean).slice(0, 60).join(' / '));
+        console.log(`===== ${t.slug} ${t.url}\n${text}\n[img alt] ${alts}`);
+      } else {
+        const buf = await page.screenshot({ type: 'jpeg', quality: 72 });
+        writeFileSync(join(OUT, `${t.slug}.jpg`), buf);
+      }
       ok.push(t.slug);
     } catch (e) {
       ng.push(`${t.slug}: ${String(e.message).split('\n')[0]}`);

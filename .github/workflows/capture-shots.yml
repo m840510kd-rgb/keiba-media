@@ -9,6 +9,9 @@ on:
       slugs:
         description: '撮影するサイトのスラッグ(空欄なら全サイト、スペース区切り)'
         required: false
+      text_mode:
+        description: '1 にすると撮影せず、公式サイトの文章をログに書き出す'
+        required: false
 permissions:
   contents: write
 jobs:
@@ -21,6 +24,7 @@ jobs:
       - working-directory: site
         env:
           SLUGS: ${{ github.event.inputs.slugs }}
+          TEXT_MODE: ${{ github.event.inputs.text_mode }}
         run: |
           npm i --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
