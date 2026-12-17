@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { RANKING_DISCLOSURE } from '../../lib/disclosure';
+---
+<Base title="評価基準" description="当サイトの評価点とランキングの決め方です。" path="/about/criteria/">
+  <h1>評価基準</h1>
+  <Prose>
+    <h2>ランキングの種類</h2>
+    <ul>
+      <li><strong>おすすめ</strong>: {RANKING_DISCLOSURE}</li>
+      <li><strong>人気ランキング</strong>: 当サイト内のクリック数(直近30日、自動プログラムによるアクセスを除く)の多い順です。毎日更新します。</li>
+    </ul>
+    <h2>評価点</h2>
+    <p>評価点(5点満点、0.5点刻み)は、料金のわかりやすさ、無料予想の提供状況、提供された戦績データ、運営会社の表示、承認済みの口コミの内容をもとに当サイトがつけています。評価前のサイトには評価点を表示しません。</p>
+    <h2>口コミ</h2>
+    <p>口コミは会員登録なしで投稿できます。運営が内容を確認したうえで掲載し、根拠のない誹謗中傷や個人情報を含むものは掲載しません。</p>
+  </Prose>
+</Base>
