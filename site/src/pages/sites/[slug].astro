@@ -1,0 +1,76 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { ctaSlots } from '../../lib/links';
+import { faqFor } from '../../lib/faq';
+
+export async function getStaticPaths() {
+  const all = await getCollection('sites');
+  return all.map((e) => ({ params: { slug: e.data.slug }, props: { entry: e, all } }));
+}
+interface Props { entry: CollectionEntry<'sites'>; all: CollectionEntry<'sites'>[] }
+const { entry, all } = Astro.props;
+const s = entry.data;
+const page = `sites/${s.slug}`;
+const slots = ctaSlots(s);
+const has = (x: string) => slots.includes(x as never);
+const faq = faqFor(s);
+const records = [...s.trackRecord].sort((a, b) => b.date.localeCompare(a.date));
+const period = records.length ? `${records.at(-1)!.date}〜${records[0].date}` : '';
+const related = all.filter((e) => e.data.slug !== s.slug && (s.category === null || e.data.category === s.category)).slice(0, 3);
+const site = Astro.site!;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', site).href },
+    { '@type': 'ListItem', position: 2, name: '予想サイト一覧', item: new URL('/sites/', site).href },
+    { '@type': 'ListItem', position: 3, name: s.name, item: new URL(`/sites/${s.slug}/`, site).href },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={`${s.name}の口コミ・評判と無料予想の検証`} description={`${s.name}の口コミ・評判、無料予想の戦績、料金をまとめています。`} path={`/sites/${s.slug}/`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
+  <nav class="crumb"><a href="/">トップ</a> › <a href="/sites/">予想サイト一覧</a> › {s.name}</nav>
+  <h1>{s.name}の口コミ・評判と無料予想の検証</h1>
+  <p class="updated">最終更新: {s.updatedAt}</p>
+  {has('top') && <CtaButton slug={s.slug} name={s.name} page={page} slot="top" />}
+
+  <h2>{s.name}の概要</h2>
+  {s.features.length ? <ul>{s.features.map((f) => <li>{f}</li>)}</ul> : <p>情報を準備中です。</p>}
+  {s.score !== null && <p>当サイトの評価: <strong>{s.score.toFixed(1)}</strong> / 5.0(<a href="/about/criteria/">評価基準</a>)</p>}
+
+  <h2>{s.name}の無料予想の戦績</h2>
+  {records.length ? (
+    <>
+      <p class="note">クライアント提供データ(集計期間: {period})</p>
+      <table>
+        <thead><tr><th>日付</th><th>レース</th><th>券種</th><th>結果</th><th>払戻</th></tr></thead>
+        <tbody>{records.map((r) => <tr><td>{r.date}</td><td>{r.race}</td><td>{r.betType ?? '-'}</td><td>{r.hit ? '的中' : '不的中'}</td><td>{r.payoutYen !== undefined ? `${r.payoutYen.toLocaleString('ja-JP')}円` : '-'}</td></tr>)}</tbody>
+      </table>
+    </>
+  ) : <p>戦績データを準備中です。</p>}
+  {has('mid') && <CtaButton slug={s.slug} name={s.name} page={page} slot="mid" />}
+
+  <h2>{s.name}の料金</h2>
+  <p>{s.priceNote || '情報を準備中です。'}</p>
+
+  <h2>{s.name}の口コミ</h2>
+  <p>口コミは運営の確認後に掲載します。</p>
+
+  <h2>よくある質問</h2>
+  <dl>{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  {has('bottom') && <CtaButton slug={s.slug} name={s.name} page={page} slot="bottom" />}
+
+  {related.length > 0 && (
+    <>
+      <h2>ほかの予想サイト</h2>
+      <ul>{related.map((e) => <li><a href={`/sites/${e.data.slug}/`}>{e.data.name}の口コミ・評判</a></li>)}</ul>
+    </>
+  )}
+</Base>
+<style>
+  .crumb, .updated, .note { font-size:13px; color:var(--sub); }
+  dt { font-weight:700; margin-top:12px; }
+  dd { margin-left:0; }
+</style>

@@ -1,0 +1,12 @@
+---
+import { goUrl } from '../lib/links';
+interface Props { slug: string; name: string; page: string; slot: string; label?: string }
+const { slug, name, page, slot, label = `${name}の無料予想を試す` } = Astro.props;
+---
+<p class="cta-wrap" data-slot={`${page}:${slot}`} data-slug={slug}>
+  <a class="cta" data-cta href={goUrl(slug, page, slot)} rel="sponsored nofollow">{label}</a>
+</p>
+<style>
+  .cta-wrap { text-align:center; margin:24px 0; }
+  .cta { display:inline-block; background:var(--cta); color:#fff; font-weight:700; padding:14px 28px; border-radius:8px; text-decoration:none; }
+</style>
