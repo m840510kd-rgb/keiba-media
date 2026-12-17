@@ -33,8 +33,13 @@ async function main() {
   for (const t of listTargets(process.argv.slice(2))) {
     const page = await ctx.newPage();
     try {
-      await page.goto(t.url, { waitUntil: 'load', timeout: 45000 });
-      await page.waitForTimeout(4000); // アニメーションや確認画面が落ち着くのを待つ
+      // 重いサイトは load が終わらないことがあるので、HTML が届いた時点から待つ
+      const res = await page.goto(t.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      if (!res || res.status() >= 400) throw new Error(`HTTP ${res?.status()}`);
+      await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(5000); // アニメーションや確認画面が落ち着くのを待つ
+      const title = await page.title();
+      if (/forbidden|access denied|just a moment|attention required/i.test(title)) throw new Error(`blocked: ${title}`);
       const buf = await page.screenshot({ type: 'jpeg', quality: 72 });
       writeFileSync(join(OUT, `${t.slug}.jpg`), buf);
       ok.push(t.slug);
