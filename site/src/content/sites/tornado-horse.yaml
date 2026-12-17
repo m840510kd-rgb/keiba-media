@@ -5,8 +5,18 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "会員登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 今週の注目レースの無料予想を公開している
+  - 全国の地方競馬と中央競馬を扱うと案内している
+  - LINEの友だち追加で登録する形式
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

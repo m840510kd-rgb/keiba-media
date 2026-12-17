@@ -5,8 +5,18 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。情報料は調査費用で的中を約束するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 無料登録した会員にも勝ってもらうことを目標にしていると案内している
+  - メールアドレスで仮登録し、届いたURLから本登録する形式
+  - 予想家やスタッフの名前は原則として仮名と説明している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

@@ -5,8 +5,19 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "入会費・年会費などの固定料金はかからないと案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 無料コンテンツだけでも利用できると案内している
+  - 的中実績に、レース・買い目点数・推奨金額まで載せている
+  - 中央競馬は前日22時、地方競馬は当日13時に情報を公開し、LINEでも知らせる形式
+  - 初めての人向けに案内役の機能を用意している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

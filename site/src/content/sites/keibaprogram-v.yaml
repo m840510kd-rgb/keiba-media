@@ -5,8 +5,19 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "無料コンテンツの利用は無料です。有料コンテンツは目的に応じたプランを選ぶ形式です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - メールアドレスまたはSNSアカウントで無料登録できる
+  - 無料コンテンツだけなら料金はかからないと案内している
+  - 東西トレセンの関係者からの情報収集を強みとして説明している
+  - 登録で5,000円分のポイントがもらえると案内している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

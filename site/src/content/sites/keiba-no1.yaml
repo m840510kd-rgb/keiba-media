@@ -5,8 +5,16 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: false
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - メールアドレスで無料登録できる
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

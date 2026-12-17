@@ -5,8 +5,19 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録費・会費はかからないと案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬と地方競馬の両方を扱う予想サイト
+  - LINEの友だち登録で無料情報を受け取れる
+  - 初回登録で特典ポイントがもらえると案内している
+  - LINEへの投稿や個人情報が公開されることはないと説明している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

@@ -5,8 +5,19 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録料・年会費はかからないと案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 無料登録で毎週土日2鞍の厳選情報を確認できると案内している
+  - 過去のレースデータ、馬の状態、レース展開を分析して買い目を出すと説明している
+  - LINEまたはメールアドレスで登録できる
+  - icloud.comのメールアドレスは使えない
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

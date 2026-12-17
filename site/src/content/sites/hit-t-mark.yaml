@@ -5,8 +5,18 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - LINE・メール・Google・Yahoo!のいずれかで登録できる
+  - 登録時に性別・年齢・住所・職業・電話番号は不要と案内している
+  - LINE登録後にコースへ参加し、情報の公開を待つ流れ
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

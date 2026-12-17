@@ -5,8 +5,18 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録料・年会費は無料と案内しています。有料情報は結果にかかわらず返金できないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 無料情報を毎週末に用意している
+  - メールアドレスで仮登録し、届いたURLから本登録する形式
+  - 出走馬のデータや関係者の動向を分析して買い目を作ると説明している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

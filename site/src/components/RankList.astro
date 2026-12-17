@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import CtaButton from './CtaButton.astro';
 import { shotFor } from '../lib/shots';
+import { scoreOf } from '../lib/score';
 interface Props { items: CollectionEntry<'sites'>['data'][]; page: string; marker: string }
 const { items, page, marker } = Astro.props;
 ---
@@ -16,8 +17,8 @@ const { items, page, marker } = Astro.props;
           </a>
         )}
         <a class="name" href={`/sites/${s.slug}/`}>{s.name}</a>
-        {s.score !== null && (
-          <p class="score"><span class="stars" style={`--v:${s.score / 5}`} aria-hidden="true"></span>評価 {s.score.toFixed(1)}</p>
+        {scoreOf(s) !== null && (
+          <p class="score"><span class="stars" style={`--v:${scoreOf(s)! / 5}`} aria-hidden="true"></span>評価 {scoreOf(s)!.toFixed(1)}</p>
         )}
         {s.features[0] && <p class="feat">{s.features[0]}</p>}
         <a class="more" href={`/sites/${s.slug}/`}>口コミ・評判を読む</a>

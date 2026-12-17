@@ -5,8 +5,26 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。有料情報の料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 毎週の無料情報を公開している
+  - 中央競馬に加え、帯広・佐賀などの地方競馬の的中実績も載せている
+  - 的中実績に券種と買い目点数まで載せている
+  - 複数の予想企画から選んで参加する形式
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 帯広5R, betType: 3連単, hit: true, payoutYen: 856000}
+  - {date: 2026-12-13, race: 帯広5R, betType: 3連単, hit: true, payoutYen: 1284000}
+  - {date: 2026-12-13, race: 佐賀7R, betType: 3連単, hit: true, payoutYen: 832920}
+  - {date: 2026-12-13, race: 中京2R, betType: 3連単, hit: true, payoutYen: 3768900}
+  - {date: 2026-12-13, race: 中京11R, betType: 3連単, hit: true, payoutYen: 1098000}
+  - {date: 2026-12-13, race: 中京11R, betType: 3連単, hit: true, payoutYen: 1464000}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

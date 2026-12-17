@@ -5,8 +5,26 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: false
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - LINE・メール・Google・Yahoo!のいずれかで登録できる
+  - 登録時に性別・年齢・住所・職業・電話番号は不要と案内している
+  - 過去のレースデータ、血統、適性指数、スピード指数をもとに予想すると説明している
+  - 登録で1万円分のポイントがもらえると案内している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中山8R, hit: true, payoutYen: 2575400}
+  - {date: 2026-12-13, race: 中京9R, hit: true, payoutYen: 312700}
+  - {date: 2026-12-13, race: 中山7R, hit: true, payoutYen: 1308200}
+  - {date: 2026-12-13, race: 中山11R, hit: true, payoutYen: 235620}
+  - {date: 2026-12-13, race: 中山9R, hit: true, payoutYen: 902340}
+  - {date: 2026-12-13, race: 中山12R, hit: true, payoutYen: 98720}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

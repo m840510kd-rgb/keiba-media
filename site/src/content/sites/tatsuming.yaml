@@ -5,8 +5,18 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: false
+  buyDetail: false
+  priceShown: false
+  tokushoho: false
+  easySignup: false
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 登録すると週末のメインレースを無料で利用できると案内している
+  - メールアドレスで登録する形式
+  - 3連単での的中を重視する方針を打ち出している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

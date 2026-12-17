@@ -5,8 +5,19 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬の無料予想を毎週2鞍用意している
+  - 的中実績に、券種・買い目点数・推奨金額まで載せている
+  - GIを含む全レースから対象を選ぶと説明している
+  - メールアドレスで登録する形式
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

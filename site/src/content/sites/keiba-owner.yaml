@@ -5,8 +5,27 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録は無料で、無料情報だけでも利用できると案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬・地方競馬とも無料で買い目を試せると案内している
+  - 的中実績に、買い目点数・馬券代・最小合計金額まで載せている
+  - LINEで登録できる
+  - 無料で貯まり失効しないポイント制度があると説明している
+  - 登録者限定のプランや保証制度を用意していると案内している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中京6R, betType: 3連単, hit: true, payoutYen: 318650}
+  - {date: 2026-12-13, race: 中京11R, betType: 3連単, hit: true, payoutYen: 915000}
+  - {date: 2026-12-13, race: 中山9R, betType: 3連単, hit: true, payoutYen: 451170}
+  - {date: 2026-12-13, race: 中山5R, betType: 3連単, hit: true, payoutYen: 1007800}
+  - {date: 2026-12-13, race: 阪神9R, betType: 3連単, hit: true, payoutYen: 309850}
+  - {date: 2026-12-13, race: 阪神11R, betType: 3連単, hit: true, payoutYen: 64450}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

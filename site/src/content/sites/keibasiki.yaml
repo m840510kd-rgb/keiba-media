@@ -5,8 +5,23 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 土曜も含めて無料情報を提供している
+  - 的中実績に、券種・買い目点数・1点あたりの金額まで載せている
+  - メールアドレスで登録する形式(icloud.comは使えない)
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中山8R, hit: true, payoutYen: 2575400}
+  - {date: 2026-12-13, race: 中京2R, hit: true, payoutYen: 3768900}
+  - {date: 2026-12-12, race: 中京11R, hit: true, payoutYen: 5192100}
+  - {date: 2026-12-12, race: 中京6R, hit: true, payoutYen: 815750}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

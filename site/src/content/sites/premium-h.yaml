@@ -5,8 +5,26 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "登録は無料で、今なら10,000円分のポイントがもらえると案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央・地方を問わず無料で買い目を提供すると案内している
+  - 的中実績に、レース名・買い目点数・1点あたりの金額まで載せている
+  - LINE・メール・Google・Yahoo!で登録できる
+  - 2010年に会員制の予想サイトとして始まったと説明している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中京11R, hit: true, payoutYen: 549000}
+  - {date: 2026-12-06, race: 中山8R, hit: true, payoutYen: 3717640}
+  - {date: 2026-12-06, race: 中山10R, hit: true, payoutYen: 622150}
+  - {date: 2026-12-05, race: 阪神12R, hit: true, payoutYen: 2113140}
+  - {date: 2026-12-05, race: 中山12R, hit: true, payoutYen: 659300}
+  - {date: 2026-12-05, race: 中京11R, hit: true, payoutYen: 395000}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

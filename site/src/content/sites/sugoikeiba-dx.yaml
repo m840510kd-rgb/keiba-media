@@ -5,8 +5,26 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "無料予想は完全無料で提供すると案内しています。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 阪神競馬場の全24レースを無料で提供すると案内している
+  - 的中実績に、券種・買い目点数・推奨金額まで載せている
+  - LINEでQRコードを読み取って登録する形式
+  - 運営開始から12年でリニューアルしたと説明している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中京2R, betType: 3連単, hit: true, payoutYen: 3015120}
+  - {date: 2026-12-13, race: 阪神8R, betType: 3連単, hit: true, payoutYen: 690680}
+  - {date: 2026-12-06, race: 中山1R, betType: 3連単, hit: true, payoutYen: 4591280}
+  - {date: 2026-12-06, race: 中京4R, betType: 3連単, hit: true, payoutYen: 1320480}
+  - {date: 2026-11-29, race: 東京9R, betType: 3連単, hit: true, payoutYen: 1294920}
+  - {date: 2026-11-29, race: 東京10R, betType: 3連単, hit: true, payoutYen: 692230}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18

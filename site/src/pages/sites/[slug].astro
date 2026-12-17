@@ -5,6 +5,7 @@ import CtaButton from '../../components/CtaButton.astro';
 import { ctaSlots } from '../../lib/links';
 import { faqFor } from '../../lib/faq';
 import { shotFor } from '../../lib/shots';
+import { scoreOf, CRITERIA } from '../../lib/score';
 
 export async function getStaticPaths() {
   const all = await getCollection('sites');
@@ -18,6 +19,8 @@ const slots = ctaSlots(s);
 const has = (x: string) => slots.includes(x as never);
 const faq = faqFor(s);
 const shot = shotFor(s.slug);
+const score = scoreOf(s);
+const recordLabel = s.recordSource === 'official' ? '公式サイトに掲載されている実績です(当サイトによる検証ではありません)' : 'クライアント提供データ';
 const records = [...s.trackRecord].sort((a, b) => b.date.localeCompare(a.date));
 const period = records.length ? `${records.at(-1)!.date}〜${records[0].date}` : '';
 const related = all.filter((e) => e.data.slug !== s.slug && (s.category === null || e.data.category === s.category)).slice(0, 3);
@@ -45,24 +48,24 @@ const jsonld = [
   )}
   <section class="summary" aria-label={`${s.name}の要点`}>
     <dl>
-      <div><dt>当サイトの評価</dt><dd>{s.score !== null ? <><strong>{s.score.toFixed(1)}</strong> / 5.0</> : '検証中'}</dd></div>
-      <div><dt>無料予想の記録</dt><dd>{records.length ? `${records.length}件` : '準備中'}</dd></div>
+      <div><dt>当サイトの評価</dt><dd>{score !== null ? <><strong>{score.toFixed(1)}</strong> / 5.0</> : '検証中'}</dd></div>
+      <div><dt>{s.recordSource === 'official' ? '公式掲載の実績' : '無料予想の記録'}</dt><dd>{records.length ? `${records.length}件` : '準備中'}</dd></div>
     </dl>
     <p class="crit"><a href="/about/criteria/">評価基準について</a></p>
   </section>
   {has('top') && <CtaButton slug={s.slug} name={s.name} page={page} position="top" />}
 
   <nav class="toc" aria-label="目次">
-    <a href="#about">概要</a><a href="#record">戦績</a><a href="#price">料金</a><a href="#reviews">口コミ</a><a href="#faq">よくある質問</a>
+    <a href="#about">概要</a><a href="#record">戦績</a><a href="#price">料金</a>{s.checks && <a href="#score">評価の内訳</a>}<a href="#faq">よくある質問</a>
   </nav>
 
   <h2 id="about">{s.name}の概要</h2>
   {s.features.length ? <ul class="feats">{s.features.map((f) => <li>{f}</li>)}</ul> : <p class="empty">情報を準備中です。</p>}
 
-  <h2 id="record">{s.name}の無料予想の戦績</h2>
+  <h2 id="record">{s.recordSource === 'official' ? `${s.name}の的中実績(公式サイト掲載)` : `${s.name}の無料予想の戦績`}</h2>
   {records.length ? (
     <>
-      <p class="note">クライアント提供データ(集計期間: {period})</p>
+      <p class="note">{recordLabel}(期間: {period})</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>日付</th><th>レース</th><th>券種</th><th>結果</th><th>払戻</th></tr></thead>
@@ -76,8 +79,21 @@ const jsonld = [
   <h2 id="price">{s.name}の料金</h2>
   <p class:list={{ empty: !s.priceNote }}>{s.priceNote || '情報を準備中です。'}</p>
 
-  <h2 id="reviews">{s.name}の口コミ</h2>
-  <p class="empty">口コミは運営の確認後に掲載します。</p>
+  {s.checks && (
+    <>
+      <h2 id="score">{s.name}の評価の内訳</h2>
+      <p class="note">公式サイトで確認できた内容をもとに採点しています(<a href="/about/criteria/">評価基準</a>)。</p>
+      <ul class="checks">
+        {CRITERIA.map((c) => (
+          <li class:list={{ ok: s.checks![c.key] }}>
+            <span class="mark" aria-hidden="true">{s.checks![c.key] ? '✓' : '−'}</span>
+            <span>{c.label}</span>
+            <span class="pt">{s.checks![c.key] ? `+${c.points}` : '0'}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 
   <h2 id="faq">よくある質問</h2>
   <div class="faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
@@ -124,6 +140,12 @@ const jsonld = [
   .feats li::marker { color:var(--gold); }
   .empty { color:var(--sub); font-size:14px; background:var(--mist); padding:12px 14px; border-radius:6px; }
   td.hit { color:#a3261b; font-weight:700; }
+  .checks { list-style:none; padding:0; margin:8px 0 0; border-top:1px solid var(--line); }
+  .checks li { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:10px 2px; border-bottom:1px solid var(--line); font-size:15px; color:var(--sub); }
+  .checks li.ok { color:var(--ink); }
+  .checks .mark { font-weight:800; color:var(--line); text-align:center; }
+  .checks li.ok .mark { color:var(--turf-2); }
+  .checks .pt { font-size:13px; font-weight:700; }
   .faq details { border-bottom:1px solid var(--line); }
   .faq summary { cursor:pointer; padding:14px 28px 14px 0; font-weight:700; list-style:none; position:relative; }
   .faq summary::-webkit-details-marker { display:none; }

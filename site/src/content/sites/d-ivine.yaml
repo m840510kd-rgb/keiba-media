@@ -5,8 +5,20 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録は無料です。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 毎週の無料情報を公開している
+  - 的中実績に、券種・買い目点数・1点あたりの金額まで載せている
+  - 元騎手や元調教師などへの取材と過去データの分析をもとに予想すると説明している
+  - プランごとに担当の予想担当者がつく形式
+  - 30日間の収支保障などの登録キャンペーンを案内している
 trackRecord: []
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
