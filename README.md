@@ -15,6 +15,6 @@
 `node site/scripts/gen-worker-sites.mjs` で Worker の転送先一覧を作り直す。
 
 ## 公開前に必要なこと
-- ドメイン keiba-hakusho.com の取得(サイト名・ドメインは `site/src/config.ts` で一括変更できる)
+- ドメイン keiba-katsuyo.com(お名前.comで取得済み)のネームサーバーをCloudflareへ変更(サイト名・ドメインは `site/src/config.ts` で一括変更できる)
 - 個人情報の保存期間(`site/src/pages/about/privacy.astro` の TODO)、info@ドメインのメール受信設定
 - Cloudflare アカウント、D1 の作成、`IP_SALT` の登録
