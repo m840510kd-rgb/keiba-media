@@ -1,0 +1,33 @@
+# 毎週月曜 5:00(日本時間)に各予想サイトのトップを撮影し、変わっていればコミットする
+# (コミットすると Cloudflare 側で自動的にサイトが作り直される)
+name: Capture site screenshots
+on:
+  schedule:
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: '撮影するサイトのスラッグ(空欄なら全サイト、スペース区切り)'
+        required: false
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: site
+        env:
+          SLUGS: ${{ github.event.inputs.slugs }}
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node scripts/capture-shots.mjs $SLUGS
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/shots
+          git diff --cached --quiet || (git commit -m "予想サイトのトップ画像を更新" && git push)

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import CtaButton from './CtaButton.astro';
+import { shotFor } from '../lib/shots';
 interface Props { items: CollectionEntry<'sites'>['data'][]; page: string; marker: string }
 const { items, page, marker } = Astro.props;
 ---
@@ -9,6 +10,11 @@ const { items, page, marker } = Astro.props;
     <li {...{ [marker]: '' }} class:list={{ podium: i < 3 }} data-slot={`${page}:rank-${i + 1}`} data-slug={s.slug}>
       <span class="no" aria-label={`${i + 1}位`}>{i + 1}</span>
       <div class="body">
+        {shotFor(s.slug) && (
+          <a class="shot" href={`/sites/${s.slug}/`} tabindex="-1" aria-hidden="true">
+            <img src={shotFor(s.slug)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+          </a>
+        )}
         <a class="name" href={`/sites/${s.slug}/`}>{s.name}</a>
         {s.score !== null && (
           <p class="score"><span class="stars" style={`--v:${s.score / 5}`} aria-hidden="true"></span>評価 {s.score.toFixed(1)}</p>
@@ -26,6 +32,8 @@ const { items, page, marker } = Astro.props;
   .rank li.podium { background:linear-gradient(90deg, var(--gold-soft) 0, transparent 70%); background-size:100% 100%; }
   .no { font-family:var(--serif); font-weight:800; font-size:30px; line-height:1; color:var(--turf-2); text-align:center; padding-top:4px; }
   .podium .no { color:#a87d1e; font-size:36px; }
+  .shot { display:block; margin:0 0 10px; border-radius:6px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9; background:var(--mist); }
+  .shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
   .name { display:block; font-family:var(--serif); font-weight:800; font-size:19px; color:var(--ink); text-decoration:none; line-height:1.4; }
   .score { margin:4px 0 0; font-size:13px; color:var(--sub); display:flex; align-items:center; gap:6px; }
   .stars { --v:0; width:80px; height:14px; background:linear-gradient(90deg, var(--gold) calc(var(--v) * 100%), var(--line) 0);
