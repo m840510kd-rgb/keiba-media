@@ -11,19 +11,52 @@ const all = (await getCollection('sites')).map((e) => e.data);
 const reco = rankSites(all).slice(0, 5);
 const popTop = popularSites(all, pop.items).slice(0, 5);
 const recent = [...all].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
+const lastUpdated = recent[0]?.updatedAt ?? '';
 ---
 <Base title={`${SITE_NAME} | 競馬予想サイトの口コミ・評判と無料予想の検証`} description="競馬予想サイトの口コミ・評判、無料予想の戦績をまとめて比較できます。" path="/">
-  <h1>{SITE_NAME}</h1>
-  <p>競馬予想サイトの口コミ・評判と、無料予想の戦績をまとめて比較できるサイトです。</p>
-  <h2>おすすめ競馬予想サイト TOP5</h2>
+  <section class="cover">
+    <h1>競馬予想サイトの<br />口コミ・評判と<br />無料予想の記録</h1>
+    <p class="lead">気になる予想サイトの評判や無料予想の戦績を、登録する前にまとめて確認できます。</p>
+    <dl class="facts">
+      <div><dt>掲載サイト</dt><dd>{all.length}<small>サイト</small></dd></div>
+      <div><dt>最終更新</dt><dd class="date">{lastUpdated}</dd></div>
+    </dl>
+    <div class="jump">
+      <a href="#reco">おすすめを見る</a>
+      <a href="#popular">人気を見る</a>
+    </div>
+  </section>
+
+  <h2 id="reco">おすすめ競馬予想サイト TOP5</h2>
   <p class="disc">{RANKING_DISCLOSURE}</p>
   <RankList items={reco} page="top" marker="data-top-reco" />
-  <p><a href="/ranking/">おすすめをすべて見る</a></p>
-  <h2>人気の競馬予想サイト TOP5</h2>
+  <p class="all"><a href="/ranking/">おすすめをすべて見る</a></p>
+
+  <h2 id="popular">人気の競馬予想サイト TOP5</h2>
   <p class="disc">当サイト内のクリック数(直近{pop.periodDays}日)の多い順です。</p>
   <RankList items={popTop} page="top-popular" marker="data-top-popular" />
-  <p><a href="/ranking/popular/">人気ランキングをすべて見る</a></p>
+  <p class="all"><a href="/ranking/popular/">人気ランキングをすべて見る</a></p>
+
   <h2>新着の検証</h2>
-  <ul>{recent.map((s) => <li><a href={`/sites/${s.slug}/`}>{s.name}の口コミ・評判と無料予想の検証</a></li>)}</ul>
+  <ul class="news">{recent.map((s) => <li><a href={`/sites/${s.slug}/`}><time>{s.updatedAt}</time>{s.name}の口コミ・評判と無料予想の検証</a></li>)}</ul>
 </Base>
-<style>.disc { font-size:13px; color:var(--sub); }</style>
+<style>
+  .cover { margin:20px 0 8px; padding:22px 18px 18px; border:1px solid var(--turf); outline:1px solid var(--turf); outline-offset:3px; background:var(--mist); }
+  .cover h1 { margin:0 0 10px; font-size:clamp(24px, 7vw, 34px); color:var(--turf); }
+  .lead { margin:0 0 16px; font-size:15px; }
+  .facts { display:grid; grid-template-columns:1fr 1fr; margin:0 0 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .facts div { padding:10px 4px; }
+  .facts div + div { border-left:1px solid var(--line); padding-left:14px; }
+  .facts dt { font-size:12px; color:var(--sub); }
+  .facts dd { margin:0; font-family:var(--serif); font-weight:800; font-size:26px; color:var(--turf); line-height:1.3; }
+  .facts dd small { font-size:13px; margin-left:2px; }
+  .facts dd.date { font-size:18px; padding-top:6px; }
+  .jump { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .jump a { display:block; text-align:center; padding:11px 8px; border-radius:8px; background:var(--turf); color:#fff; font-weight:700; text-decoration:none; font-size:15px; }
+  .jump a + a { background:#fff; color:var(--turf); border:1px solid var(--turf); }
+  .all { text-align:right; font-size:14px; margin:8px 0 0; }
+  .news { list-style:none; padding:0; margin:0; }
+  .news li { border-bottom:1px solid var(--line); }
+  .news a { display:block; padding:12px 2px; color:var(--ink); text-decoration:none; font-size:15px; }
+  .news time { display:block; font-size:12px; color:var(--sub); }
+</style>

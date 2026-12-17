@@ -12,13 +12,20 @@ const groups = [
 ---
 <Base title="競馬予想サイト一覧" description="当サイトで口コミ・評判を掲載している競馬予想サイトの一覧です。" path="/sites/">
   <h1>競馬予想サイト一覧</h1>
+  <p class="disc">掲載中の{all.length}サイトを名前順に並べています。</p>
   {groups.map((g) => {
     const list = all.filter((s) => s.category === g.key);
     return list.length > 0 && (
       <section>
         <h2>{g.label}</h2>
-        <ul>{list.map((s) => <li><a href={`/sites/${s.slug}/`}>{s.name}の口コミ・評判</a></li>)}</ul>
+        <ul class="idx">{list.map((s) => <li><a href={`/sites/${s.slug}/`}><span>{s.name}</span><small>口コミ・評判</small></a></li>)}</ul>
       </section>
     );
   })}
 </Base>
+<style>
+  .idx { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; border-top:1px solid var(--line); }
+  .idx a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:13px 4px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; }
+  .idx small { font-size:12px; color:var(--sub); font-weight:400; flex:none; }
+  @media (min-width:720px) { .idx { grid-template-columns:1fr 1fr; column-gap:24px; } }
+</style>

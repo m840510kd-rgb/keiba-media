@@ -6,20 +6,31 @@ const { items, page, marker } = Astro.props;
 ---
 <ol class="rank">
   {items.map((s, i) => (
-    <li {...{ [marker]: '' }} data-slot={`${page}:rank-${i + 1}`} data-slug={s.slug}>
-      <span class="no">{i + 1}</span>
-      <div>
+    <li {...{ [marker]: '' }} class:list={{ podium: i < 3 }} data-slot={`${page}:rank-${i + 1}`} data-slug={s.slug}>
+      <span class="no" aria-label={`${i + 1}位`}>{i + 1}</span>
+      <div class="body">
         <a class="name" href={`/sites/${s.slug}/`}>{s.name}</a>
+        {s.score !== null && (
+          <p class="score"><span class="stars" style={`--v:${s.score / 5}`} aria-hidden="true"></span>評価 {s.score.toFixed(1)}</p>
+        )}
         {s.features[0] && <p class="feat">{s.features[0]}</p>}
-        {s.affiliateUrl && <CtaButton slug={s.slug} name={s.name} page={page} slot={`rank-${i + 1}`} />}
+        <a class="more" href={`/sites/${s.slug}/`}>口コミ・評判を読む</a>
+        {s.affiliateUrl && <CtaButton slug={s.slug} name={s.name} page={page} position={`rank-${i + 1}`} compact />}
       </div>
     </li>
   ))}
 </ol>
 <style>
-  .rank { list-style:none; padding:0; }
-  .rank li { display:flex; gap:16px; border-bottom:1px solid var(--line); padding:12px 0; }
-  .no { font-weight:700; font-size:20px; color:var(--accent); min-width:2em; }
-  .name { font-weight:700; font-size:17px; }
-  .feat { margin:4px 0 0; color:var(--sub); font-size:14px; }
+  .rank { list-style:none; padding:0; margin:12px 0; border-top:1px solid var(--line); }
+  .rank li { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 4px; border-bottom:1px solid var(--line); }
+  .rank li.podium { background:linear-gradient(90deg, var(--gold-soft) 0, transparent 70%); background-size:100% 100%; }
+  .no { font-family:var(--serif); font-weight:800; font-size:30px; line-height:1; color:var(--turf-2); text-align:center; padding-top:4px; }
+  .podium .no { color:#a87d1e; font-size:36px; }
+  .name { display:block; font-family:var(--serif); font-weight:800; font-size:19px; color:var(--ink); text-decoration:none; line-height:1.4; }
+  .score { margin:4px 0 0; font-size:13px; color:var(--sub); display:flex; align-items:center; gap:6px; }
+  .stars { --v:0; width:80px; height:14px; background:linear-gradient(90deg, var(--gold) calc(var(--v) * 100%), var(--line) 0);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2.4 4.7 5.2.8-3.8 3.6.9 5.1L8 11.8 3.3 14.2l.9-5.1L.4 5.5l5.2-.8z'/%3E%3C/svg%3E") left/16px 14px repeat-x;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2.4 4.7 5.2.8-3.8 3.6.9 5.1L8 11.8 3.3 14.2l.9-5.1L.4 5.5l5.2-.8z'/%3E%3C/svg%3E") left/16px 14px repeat-x; }
+  .feat { margin:6px 0 0; font-size:14px; color:var(--ink); }
+  .more { display:inline-block; margin-top:6px; font-size:13px; }
 </style>

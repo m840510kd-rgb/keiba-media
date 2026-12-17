@@ -1,12 +1,34 @@
 ---
 import { goUrl } from '../lib/links';
-interface Props { slug: string; name: string; page: string; slot: string; label?: string }
-const { slug, name, page, slot, label = `${name}の無料予想を試す` } = Astro.props;
+interface Props { slug: string; name: string; page: string; position: string; label?: string; compact?: boolean }
+const { slug, name, page, position, label = `${name}の無料予想を見る`, compact = false } = Astro.props;
 ---
-<p class="cta-wrap" data-slot={`${page}:${slot}`} data-slug={slug}>
-  <a class="cta" data-cta href={goUrl(slug, page, slot)} rel="sponsored nofollow">{label}</a>
+<p class:list={['cta-wrap', { compact }]} data-slot={`${page}:${position}`} data-slug={slug}>
+  <a class="cta" data-cta href={goUrl(slug, page, position)} rel="sponsored nofollow">
+    <span class="cta-label">{label}</span>
+    <span class="cta-note">公式サイトへ移動します</span>
+  </a>
 </p>
 <style>
-  .cta-wrap { text-align:center; margin:24px 0; }
-  .cta { display:inline-block; background:var(--cta); color:#fff; font-weight:700; padding:14px 28px; border-radius:8px; text-decoration:none; }
+  .cta-wrap { margin:20px 0; }
+  .cta-wrap.compact { margin:12px 0 0; }
+  .cta {
+    position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    width:100%; min-height:56px; padding:10px 16px; border-radius:10px; text-decoration:none; text-align:center;
+    background:linear-gradient(180deg, #e2bd5f, var(--gold)); color:var(--turf);
+    box-shadow:0 3px 0 #9c7a2a; animation:breathe 2.4s ease-in-out infinite;
+  }
+  .compact .cta { min-height:48px; }
+  .cta::after {
+    content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent);
+    transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite;
+  }
+  .cta-label { font-weight:800; font-size:17px; line-height:1.4; }
+  .compact .cta-label { font-size:15px; }
+  .cta-note { font-size:11px; opacity:.8; }
+  .cta:active { transform:translateY(2px); box-shadow:0 1px 0 #9c7a2a; }
+  @keyframes shine { 0%, 55% { left:-60%; } 100% { left:130%; } }
+  @keyframes breathe { 0%, 100% { filter:brightness(1); } 50% { filter:brightness(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .cta, .cta::after { animation:none; } .cta::after { display:none; } }
 </style>

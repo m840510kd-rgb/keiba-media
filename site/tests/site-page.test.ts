@@ -18,3 +18,14 @@ describe('/sites/uma-mill/', () => {
     expect(h).not.toContain('href="https://uma-mill.jp');
   });
 });
+
+describe('CtaButton usage', () => {
+  it('never passes a "slot" prop (Astro treats it as a named slot and drops the button)', async () => {
+    const { readFileSync, readdirSync, statSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+    for (const f of walk(join(__dirname, '..', 'src')).filter((f) => f.endsWith('.astro'))) {
+      expect(readFileSync(f, 'utf-8'), f).not.toMatch(/<CtaButton[^>]*\sslot=/);
+    }
+  });
+});
