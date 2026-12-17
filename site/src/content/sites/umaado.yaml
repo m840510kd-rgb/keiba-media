@@ -5,8 +5,27 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: false
+  priceShown: false
+  tokushoho: true
+  easySignup: false
+priceNote: "登録費・年会費は不要で、今なら2万円分の割引クーポンがもらえると案内しています。商品は的中や利益を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 毎週末、重賞レースの無料情報を公開している
+  - 的中実績に、レース名・印(◎○▲など)・人気・券種まで載せている
+  - メールアドレスで登録する形式
+  - 会員向けに予想の回顧コラムを公開している
+  - 運営会社名・所在地・電話番号をトップページに載せている
+recordSource: official
+trackRecord:
+  - {date: 2026-12-13, race: 中山11R, betType: 3連単, hit: true, payoutYen: 589050}
+  - {date: 2026-12-12, race: 阪神11R, betType: 3連単, hit: true, payoutYen: 645050}
+  - {date: 2026-12-06, race: 中京11R, betType: 3連単, hit: true, payoutYen: 306000}
+  - {date: 2026-12-06, race: 阪神11R, betType: 3連単, hit: true, payoutYen: 116400}
+  - {date: 2026-12-06, race: 中山11R, betType: 3連単, hit: true, payoutYen: 100750}
+  - {date: 2026-12-05, race: 中山11R, betType: 馬単, hit: true, payoutYen: 981000}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
