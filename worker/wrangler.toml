@@ -1,0 +1,15 @@
+name = "keiba-media-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# ドメイン決定後に設定する
+# routes = [
+#   { pattern = "<domain>/go/*", zone_name = "<domain>" },
+#   { pattern = "<domain>/api/*", zone_name = "<domain>" },
+# ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keiba-media"
+database_id = "TO_BE_CREATED"
+migrations_dir = "migrations"
