@@ -21,7 +21,7 @@ describe('pages', () => {
     expect(h).toContain('掲載順は、広告主との提携条件などを考慮して当サイトが決定しています');
     expect(h).toContain('おすすめ競馬予想サイト');
     expect(h).not.toMatch(/当たる順|的中率順/);
-    expect((h.match(/data-rank-item/g) ?? []).length).toBeGreaterThanOrEqual(36);
+    expect((h.match(/data-rank-item/g) ?? []).length).toBeGreaterThanOrEqual(34);
   });
   it('top shows 5 recommended', () => {
     const h = html('index.html');

@@ -24,8 +24,6 @@ const list = [
   ['sugoikeiba-dx','超すごい競馬','https://sugoikeiba-dx.com/'],
   ['keibajima','競馬島','https://www.keibajima.jp/'],
   ['saki-gake','サキガケ','https://www.saki-gake.jp/'],
-  ['umanama','馬生','https://umanama.com/'],
-  ['ichigeki-manbaou','一撃万馬王','https://ichigeki-manbaou.jp/'],
   ['uma-de-joyful','ウマフル','https://www.uma-de-joyful.com/'],
   ['harem-keiba','Bestハーレム競馬','https://harem-keiba008.com/'],
   ['keiba-no1','競馬ナンバー１','https://keiba-no1-003.com/'],
