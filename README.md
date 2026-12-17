@@ -6,7 +6,7 @@
 - `site/` Astro による静的サイト(Cloudflare Pages で配信予定)
   - `src/content/sites/*.yaml` 予想サイト台帳(1社1ファイル)。`affiliateUrl` を入れると送客ボタンが出る。`rankPriority` でおすすめ順を指定
   - `npm run build` / `npm test`(テストはビルド後の dist を検査する)
-- `worker/` Cloudflare Worker + D1
+- `worker/` Cloudflare Worker + D1(ルートの wrangler.toml で、site/dist の配信と /go/・/api/ を1つの Worker にまとめている)
   - `/go/<slug>/` 送客リンク(クリックIDを発行して記録し、affiliateUrl の `{click_id}` に入れて転送)
   - `/api/imp` 広告枠の表示記録、`/api/popular` 直近30日のクリック数
   - `npm test`(node:sqlite で D1 を代用)

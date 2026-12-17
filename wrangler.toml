@@ -1,0 +1,16 @@
+# Cloudflare Workers Builds がリポジトリのルートで読む設定。
+# サイト(site/dist)の配信と、/go/・/api/ の計測を1つの Worker で行う
+name = "keiba-media"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "site/dist"
+not_found_handling = "404-page"
+run_worker_first = ["/go/*", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keiba-media"
+database_id = "2b13dd47-55dc-4900-a178-d2a760485540"
+migrations_dir = "worker/migrations"

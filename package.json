@@ -1,0 +1,11 @@
+{
+  "name": "keiba-media",
+  "private": true,
+  "scripts": {
+    "build": "cd site && npm ci && node scripts/gen-worker-sites.mjs && npm run build",
+    "deploy": "wrangler d1 migrations apply keiba-media --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}

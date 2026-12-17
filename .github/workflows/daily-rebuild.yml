@@ -1,4 +1,4 @@
-# 毎日 6:00(日本時間)にサイトを作り直し、人気ランキングを更新する
+# 毎日 6:00(日本時間)にサイトを作り直してデプロイし、人気ランキングを更新する
 name: Daily rebuild
 on:
   schedule:
@@ -7,5 +7,14 @@ on:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      POPULAR_API_URL: https://keiba-hakusho.com/api/popular
     steps:
-      - run: curl -fsS -X POST "${{ secrets.PAGES_DEPLOY_HOOK }}"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy
