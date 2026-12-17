@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RankList from '../../components/RankList.astro';
+import { popularSites } from '../../lib/popular';
+import pop from '../../data/popular.json';
+const items = popularSites((await getCollection('sites')).map((e) => e.data), pop.items);
+---
+<Base title="人気ランキング" description="当サイトで実際によくクリックされている競馬予想サイトのランキングです。" path="/ranking/popular/">
+  <h1>人気ランキング</h1>
+  <p class="disc">当サイト内のクリック数(直近{pop.periodDays}日)の多い順です。{pop.updatedAt ? `${pop.updatedAt} 更新。` : '集計開始前のため、現在は名前順で表示しています。'}</p>
+  <RankList items={items} page="popular" marker="data-popular-item" />
+</Base>
+<style>.disc { font-size:13px; color:var(--sub); }</style>

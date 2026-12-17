@@ -1,6 +1,7 @@
 import type { Env } from './env';
 import { go } from './go';
 import { imp } from './imp';
+import { popular } from './popular';
 import { SITES } from './sites.generated';
 
 export async function handle(req: Request, env: Env): Promise<Response> {
@@ -9,6 +10,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   const m = url.pathname.match(/^\/go\/([a-z0-9-]+)\/?$/);
   if (m && req.method === 'GET') return go(req, env, m[1], sites);
   if (url.pathname === '/api/imp' && req.method === 'POST') return imp(req, env);
+  if (url.pathname === '/api/popular' && req.method === 'GET') return popular(env);
   return new Response('Not Found', { status: 404 });
 }
 
