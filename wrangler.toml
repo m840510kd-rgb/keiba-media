@@ -4,10 +4,7 @@ name = "keiba-media"
 main = "worker/src/index.ts"
 compatibility_date = "2026-12-01"
 
-routes = [
-  { pattern = "keiba-hakusho.com", custom_domain = true },
-  { pattern = "www.keiba-hakusho.com", custom_domain = true },
-]
+# ドメインの割り当ては Cloudflare の画面(Workers ルート)で行う
 
 [assets]
 directory = "site/dist"
