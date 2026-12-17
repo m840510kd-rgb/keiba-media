@@ -1,5 +1,8 @@
 import { z } from 'astro/zod';
 
+/** YAMLの日付はDateとして読まれることがあるため、YYYY-MM-DD文字列にそろえる */
+const ymd = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
+
 export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
@@ -15,13 +18,13 @@ export const siteSchema = z.object({
   features: z.array(z.string()),
   /** クライアント提供データ */
   trackRecord: z.array(z.object({
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    date: ymd,
     race: z.string(),
     betType: z.string().optional(),
     hit: z.boolean(),
     payoutYen: z.number().int().nonnegative().optional(),
   })),
   faq: z.array(z.object({ q: z.string(), a: z.string() })),
-  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  updatedAt: ymd,
 });
 export type SiteData = z.infer<typeof siteSchema>;
