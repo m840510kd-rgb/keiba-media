@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RankList from '../../components/RankList.astro';
+import { rankSites } from '../../lib/ranking';
+import { RANKING_DISCLOSURE } from '../../lib/disclosure';
+const items = rankSites((await getCollection('sites')).map((e) => e.data));
+---
+<Base title="おすすめ競馬予想サイト" description="当サイトがおすすめする競馬予想サイトを一覧で紹介します。" path="/ranking/">
+  <h1>おすすめ競馬予想サイト</h1>
+  <p class="disc">{RANKING_DISCLOSURE}<a href="/about/criteria/">評価基準</a></p>
+  <p><a href="/ranking/popular/">当サイトで実際によく見られている「人気ランキング」はこちら</a></p>
+  <RankList items={items} page="ranking" marker="data-rank-item" />
+</Base>
+<style>.disc { font-size:13px; color:var(--sub); }</style>

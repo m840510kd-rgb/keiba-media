@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const collator = new Intl.Collator('ja');
+const all = (await getCollection('sites')).map((e) => e.data).sort((a, b) => collator.compare(a.name, b.name));
+const groups = [
+  { label: '中央競馬(JRA)中心', key: 'jra' },
+  { label: '地方競馬中心', key: 'nar' },
+  { label: 'LINEで予想を配信', key: 'line' },
+  { label: 'その他', key: null },
+] as const;
+---
+<Base title="競馬予想サイト一覧" description="当サイトで口コミ・評判を掲載している競馬予想サイトの一覧です。" path="/sites/">
+  <h1>競馬予想サイト一覧</h1>
+  {groups.map((g) => {
+    const list = all.filter((s) => s.category === g.key);
+    return list.length > 0 && (
+      <section>
+        <h2>{g.label}</h2>
+        <ul>{list.map((s) => <li><a href={`/sites/${s.slug}/`}>{s.name}の口コミ・評判</a></li>)}</ul>
+      </section>
+    );
+  })}
+</Base>

@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CtaButton from './CtaButton.astro';
+interface Props { items: CollectionEntry<'sites'>['data'][]; page: string; marker: string }
+const { items, page, marker } = Astro.props;
+---
+<ol class="rank">
+  {items.map((s, i) => (
+    <li {...{ [marker]: '' }} data-slot={`${page}:rank-${i + 1}`} data-slug={s.slug}>
+      <span class="no">{i + 1}</span>
+      <div>
+        <a class="name" href={`/sites/${s.slug}/`}>{s.name}</a>
+        {s.features[0] && <p class="feat">{s.features[0]}</p>}
+        {s.affiliateUrl && <CtaButton slug={s.slug} name={s.name} page={page} slot={`rank-${i + 1}`} />}
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .rank { list-style:none; padding:0; }
+  .rank li { display:flex; gap:16px; border-bottom:1px solid var(--line); padding:12px 0; }
+  .no { font-weight:700; font-size:20px; color:var(--accent); min-width:2em; }
+  .name { font-weight:700; font-size:17px; }
+  .feat { margin:4px 0 0; color:var(--sub); font-size:14px; }
+</style>

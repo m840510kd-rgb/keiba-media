@@ -1,7 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import RankList from '../components/RankList.astro';
 import { SITE_NAME } from '../config';
+import { rankSites } from '../lib/ranking';
+import { RANKING_DISCLOSURE } from '../lib/disclosure';
+const all = (await getCollection('sites')).map((e) => e.data);
+const reco = rankSites(all).slice(0, 5);
+const recent = [...all].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
 ---
 <Base title={`${SITE_NAME} | 競馬予想サイトの口コミ・評判と無料予想の検証`} description="競馬予想サイトの口コミ・評判、無料予想の戦績をまとめて比較できます。" path="/">
   <h1>{SITE_NAME}</h1>
+  <p>競馬予想サイトの口コミ・評判と、無料予想の戦績をまとめて比較できるサイトです。</p>
+  <h2>おすすめ競馬予想サイト TOP5</h2>
+  <p class="disc">{RANKING_DISCLOSURE}</p>
+  <RankList items={reco} page="top" marker="data-top-reco" />
+  <p><a href="/ranking/">おすすめをすべて見る</a></p>
+  <h2>新着の検証</h2>
+  <ul>{recent.map((s) => <li><a href={`/sites/${s.slug}/`}>{s.name}の口コミ・評判と無料予想の検証</a></li>)}</ul>
 </Base>
+<style>.disc { font-size:13px; color:var(--sub); }</style>
