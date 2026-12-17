@@ -10,5 +10,5 @@ routes = [
 [[d1_databases]]
 binding = "DB"
 database_name = "keiba-media"
-database_id = "TO_BE_CREATED"
+database_id = "2b13dd47-55dc-4900-a178-d2a760485540"
 migrations_dir = "migrations"
