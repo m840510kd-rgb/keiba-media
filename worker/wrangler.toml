@@ -2,11 +2,10 @@ name = "keiba-media-worker"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# ドメイン決定後に設定する
-# routes = [
-#   { pattern = "<domain>/go/*", zone_name = "<domain>" },
-#   { pattern = "<domain>/api/*", zone_name = "<domain>" },
-# ]
+routes = [
+  { pattern = "keiba-hakusho.com/go/*", zone_name = "keiba-hakusho.com" },
+  { pattern = "keiba-hakusho.com/api/*", zone_name = "keiba-hakusho.com" },
+]
 
 [[d1_databases]]
 binding = "DB"

@@ -1,0 +1,28 @@
+name: Deploy worker
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', 'site/src/content/sites/**', '.github/workflows/worker.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: site
+      - run: node scripts/gen-worker-sites.mjs
+        working-directory: site
+      - run: npm ci && npm test
+        working-directory: worker
+      - run: npx wrangler d1 migrations apply keiba-media --remote
+        working-directory: worker
+      - run: npx wrangler deploy
+        working-directory: worker
+      - run: echo "${{ secrets.IP_SALT }}" | npx wrangler secret put IP_SALT
+        working-directory: worker
