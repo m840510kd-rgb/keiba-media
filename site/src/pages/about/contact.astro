@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { OPERATOR, CONTACT_EMAIL } from '../../config';
 ---
 <Base title="お問い合わせ" description="当サイトへのお問い合わせ窓口です。" path="/about/contact/">
   <h1>お問い合わせ</h1>
   <p>掲載内容の誤り、口コミの削除依頼、広告掲載のご相談は、下記までご連絡ください。</p>
-  <p><!-- TODO: 公開前に問い合わせ先(メールアドレスまたはフォーム)を記入 -->準備中</p>
+  <p>{OPERATOR}<br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
 </Base>

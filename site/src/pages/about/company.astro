@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITE_NAME } from '../../config';
+import { SITE_NAME, OPERATOR, CONTACT_EMAIL } from '../../config';
 ---
 <Base title="運営者情報" description={`${SITE_NAME}の運営者情報です。`} path="/about/company/">
   <h1>運営者情報</h1>
   <table>
     <tr><th>サイト名</th><td>{SITE_NAME}</td></tr>
-    <tr><th>運営者</th><td><!-- TODO: 公開前に記入 -->準備中</td></tr>
-    <tr><th>所在地</th><td><!-- TODO: 公開前に記入 -->準備中</td></tr>
+    <tr><th>運営者</th><td>{OPERATOR}</td></tr>
+    <tr><th>メール</th><td>{CONTACT_EMAIL}</td></tr>
     <tr><th>お問い合わせ</th><td><a href="/about/contact/">お問い合わせ</a></td></tr>
   </table>
   <p>当サイトは、競馬予想サイトの口コミ・評判と、無料予想の戦績をまとめて比較できるようにすることを目的に運営しています。</p>

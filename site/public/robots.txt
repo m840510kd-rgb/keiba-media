@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /go/
-Disallow: /api/
-Disallow: /lp/
-
-Sitemap: https://example.com/sitemap-index.xml
