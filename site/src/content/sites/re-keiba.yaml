@@ -5,8 +5,27 @@ affiliateUrl: null
 category: null
 score: null
 rankPriority: null
-priceNote: ""
-features: []
-trackRecord: []
+checks:
+  freeTips: true
+  records: true
+  buyDetail: true
+  priceShown: false
+  tokushoho: true
+  easySignup: true
+priceNote: "新規登録で2万円分の特典がもらえると案内しています。有料情報の料金は調査費用で、的中を保証するものではないと注意書きがあります。有料プランの料金は公式サイトのトップページには載っておらず、登録後に案内される形式です。"
+features:
+  - 中央競馬・地方競馬とも、重賞を含む主要5レースの無料予想を毎日出していると案内している
+  - 的中実績に、券種・買い目点数まで載せている
+  - LINEで登録できる(PCではQRコードを表示)
+  - 複数の予想プランを用意している
+  - 馬券の購入代行はしていないと明記している
+recordSource: official
+trackRecord:
+  - {date: 2026-12-17, race: 笠松10R, betType: 3連単, hit: true, payoutYen: 719520}
+  - {date: 2026-12-17, race: 笠松10R, betType: 3連単, hit: true, payoutYen: 539640}
+  - {date: 2026-12-17, race: 川崎6R, betType: 3連単, hit: true, payoutYen: 597420}
+  - {date: 2026-12-17, race: 笠松6R, betType: 3連単, hit: true, payoutYen: 156720}
+  - {date: 2026-12-13, race: 中山8R, betType: 3連単, hit: true, payoutYen: 1030160}
+  - {date: 2026-12-13, race: 阪神7R, betType: 3連単, hit: true, payoutYen: 441280}
 faq: []
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
