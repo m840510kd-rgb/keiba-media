@@ -39,6 +39,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "haruten",
+  "jraResultCode": "haruten",
+  "results": [
+    {
+      "year": 2026,
+      "first": "クロワデュノール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "ヘデントール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "テーオーロイヤル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ジャスティンパレス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "タイトルホルダー",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/haruten/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

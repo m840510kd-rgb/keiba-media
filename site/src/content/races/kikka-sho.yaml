@@ -36,6 +36,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "kikka",
+  "jraResultCode": "kikka",
+  "results": [
+    {
+      "year": 2026,
+      "first": "ゴーイントゥスカイ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/kikka/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "エネルジコ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/kikka/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "アーバンシック",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/kikka/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ドゥレッツァ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/kikka/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "アスクビクターモア",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/kikka/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

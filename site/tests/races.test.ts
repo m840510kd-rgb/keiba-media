@@ -54,3 +54,11 @@ describe('/races/ and top', () => {
     expect(h).toContain('href="/races/"');
   });
 });
+
+describe('past winners', () => {
+  it('shows JRA-sourced past winners on the race page', () => {
+    const h = html('races/japan-cup/index.html');
+    expect(h).toContain('data-results');
+    expect(h).toContain('https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html');
+  });
+});

@@ -36,6 +36,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "eliza",
+  "jraResultCode": "eliza",
+  "results": [
+    {
+      "year": 2026,
+      "first": "ラフターラインズ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/eliza/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "レガレイラ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/eliza/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "スタニングローズ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/eliza/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ブレイディヴェーグ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/eliza/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ジェラルディーナ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/eliza/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

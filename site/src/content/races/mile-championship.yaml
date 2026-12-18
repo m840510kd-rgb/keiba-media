@@ -38,6 +38,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "mile",
+  "jraResultCode": "mile",
+  "results": [
+    {
+      "year": 2026,
+      "first": "エルデナリ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/mile/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "ジャンタルマンタル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/mile/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ソウルラッシュ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/mile/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ナミュール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/mile/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "セリフォス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/mile/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

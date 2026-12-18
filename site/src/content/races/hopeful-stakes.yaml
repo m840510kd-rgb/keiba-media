@@ -37,7 +37,39 @@
       "a": "出走予定の馬は、JRAがレースの週の木曜日ごろに出馬表として発表します。発表後、このページにも出走馬を掲載します。"
     }
   ],
-  "next": null,
-  "results": [],
+  "next": {
+    "date": "2026-12-26",
+    "entries": [],
+    "sourceUrl": "https://www.jra.go.jp/keiba/g1/hopeful.html"
+  },
+  "jraCode": "hopeful",
+  "jraResultCode": "hopeful",
+  "results": [
+    {
+      "year": 2025,
+      "first": "ロブチェン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "クロワデュノール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "レガレイラ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ドゥラエレーデ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
+    },
+    {
+      "year": 2021,
+      "first": "キラーアビリティ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

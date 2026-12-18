@@ -38,7 +38,39 @@
       "a": "出走予定の馬は、JRAがレースの週の木曜日ごろに出馬表として発表します。発表後、このページにも出走馬を掲載します。"
     }
   ],
-  "next": null,
-  "results": [],
+  "next": {
+    "date": "2026-12-20",
+    "entries": [],
+    "sourceUrl": "https://www.jra.go.jp/keiba/g1/afs.html"
+  },
+  "jraCode": "afs",
+  "jraResultCode": "afs",
+  "results": [
+    {
+      "year": 2025,
+      "first": "カヴァレリッツォ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/afs/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "アドマイヤズーム",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/afs/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ジャンタルマンタル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/afs/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ドルチェモア",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/afs/index.html"
+    },
+    {
+      "year": 2021,
+      "first": "ドウデュース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/afs/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

@@ -36,6 +36,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "ouka",
+  "jraResultCode": "ouka",
+  "results": [
+    {
+      "year": 2026,
+      "first": "スターアニス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/ouka/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "エンブロイダリー",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/ouka/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ステレンボッシュ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/ouka/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "リバティアイランド",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/ouka/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "スターズオンアース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/ouka/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

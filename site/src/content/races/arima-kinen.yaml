@@ -36,7 +36,39 @@
       "a": "出走予定の馬は、JRAがレースの週の木曜日ごろに出馬表として発表します。発表後、このページにも出走馬を掲載します。"
     }
   ],
-  "next": null,
-  "results": [],
+  "next": {
+    "date": "2026-12-27",
+    "entries": [],
+    "sourceUrl": "https://www.jra.go.jp/keiba/g1/arima.html"
+  },
+  "jraCode": "arima",
+  "jraResultCode": "arima",
+  "results": [
+    {
+      "year": 2025,
+      "first": "ミュージアムマイル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "レガレイラ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ドウデュース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "イクイノックス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
+    },
+    {
+      "year": 2021,
+      "first": "エフフォーリア",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

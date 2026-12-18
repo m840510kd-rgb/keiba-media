@@ -65,7 +65,10 @@ export const raceSchema = z.object({
   /** 次回の開催(JRA発表後に自動更新) */
   next: z.object({ date: ymd, entries: z.array(z.object({ no: z.number().int().optional(), horse: z.string(), jockey: z.string().optional() })).default([]), sourceUrl: z.string().url().optional() }).nullable().default(null),
   /** 過去の結果(JRA公表の着順) */
-  results: z.array(z.object({ date: ymd, first: z.string(), second: z.string().optional(), third: z.string().optional(), sourceUrl: z.string().url().optional() })).default([]),
+  /** JRAのURLで使われるレースのコード(/keiba/g1/<jraCode>/syutsuba.html, /datafile/seiseki/g1/<jraResultCode>/) */
+  jraCode: z.string().regex(/^[a-z]+$/),
+  jraResultCode: z.string().regex(/^[a-z]+$/),
+  results: z.array(z.object({ year: z.number().int(), first: z.string(), second: z.string().optional(), third: z.string().optional(), sourceUrl: z.string().url().optional() })).default([]),
   updatedAt: ymd,
 });
 export type RaceData = z.infer<typeof raceSchema>;

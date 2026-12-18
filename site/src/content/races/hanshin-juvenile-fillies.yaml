@@ -38,6 +38,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "hjf",
+  "jraResultCode": "hjf",
+  "results": [
+    {
+      "year": 2026,
+      "first": "ジーティーマイカ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "スターアニス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "アルマヴェローチェ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "アスコリピチェーノ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "リバティアイランド",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

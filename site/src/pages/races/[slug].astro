@@ -14,7 +14,8 @@ const r = Astro.props.entry.data;
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const upcoming = r.next && r.next.date >= today ? r.next : null;
 const sites = rankSites((await getCollection('sites')).map((e) => e.data)).slice(0, 3);
-const results = [...r.results].sort((a, b) => b.date.localeCompare(a.date));
+const results = [...r.results].sort((a, b) => b.year - a.year);
+const placed = results.some((x) => x.second);
 const site = Astro.site!;
 const title = `${r.name}を初心者向けに解説｜買い方・コース・出走馬`;
 const jsonld = [
@@ -78,16 +79,19 @@ const aka = r.aliases.length ? `(${r.aliases.join('・')})` : '';
     <p class="empty">出走馬は、JRAがレースの週に出馬表を発表したあとに掲載します。</p>
   )}
 
-  <h2 id="results">{r.name}の過去の結果</h2>
+  <h2 id="results">{r.name}の過去の{placed ? '結果' : '優勝馬'}</h2>
   {results.length > 0 ? (
-    <div class="table-scroll">
-      <table data-results>
-        <thead><tr><th>開催日</th><th>1着</th><th>2着</th><th>3着</th></tr></thead>
-        <tbody>{results.map((x) => <tr><td>{x.date}</td><td>{x.first}</td><td>{x.second ?? '-'}</td><td>{x.third ?? '-'}</td></tr>)}</tbody>
-      </table>
-    </div>
+    <>
+      <div class="table-scroll">
+        <table data-results>
+          <thead><tr><th>年</th><th>{placed ? '1着' : '優勝馬'}</th>{placed && <><th>2着</th><th>3着</th></>}</tr></thead>
+          <tbody>{results.map((x) => <tr><td>{x.year}年</td><td>{x.first}</td>{placed && <><td>{x.second ?? '-'}</td><td>{x.third ?? '-'}</td></>}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="src">出典: <a href={`https://www.jra.go.jp/datafile/seiseki/g1/${r.jraResultCode}/index.html`} rel="nofollow">JRA 過去のGI成績</a></p>
+    </>
   ) : (
-    <p class="empty">レース後に、JRAが発表した着順を掲載します。</p>
+    <p class="empty">レース後に、JRAが発表した結果を掲載します。</p>
   )}
 
   <h2 id="tips">{r.name}の無料予想をチェック</h2>

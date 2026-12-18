@@ -36,6 +36,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "yasuda",
+  "jraResultCode": "yasuda",
+  "results": [
+    {
+      "year": 2026,
+      "first": "シックスペンス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/yasuda/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "ジャンタルマンタル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/yasuda/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ロマンチックウォリアー",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/yasuda/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ソングライン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/yasuda/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ソングライン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/yasuda/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

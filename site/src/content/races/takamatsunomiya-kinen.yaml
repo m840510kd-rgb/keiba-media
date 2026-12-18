@@ -36,6 +36,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "takamatsu",
+  "jraResultCode": "takamatsu",
+  "results": [
+    {
+      "year": 2026,
+      "first": "サトノレーヴ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/takamatsu/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "サトノレーヴ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/takamatsu/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "マッドクール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/takamatsu/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "ファストフォース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/takamatsu/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ナランフレグ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/takamatsu/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

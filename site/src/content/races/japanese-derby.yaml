@@ -39,6 +39,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "derby",
+  "jraResultCode": "derby",
+  "results": [
+    {
+      "year": 2026,
+      "first": "ロブチェン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/derby/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "クロワデュノール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/derby/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ダノンデサイル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/derby/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "タスティエーラ",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/derby/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ドウデュース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/derby/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

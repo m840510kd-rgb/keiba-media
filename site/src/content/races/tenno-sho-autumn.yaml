@@ -39,6 +39,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "akiten",
+  "jraResultCode": "akiten",
+  "results": [
+    {
+      "year": 2026,
+      "first": "ダノンデサイル",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/akiten/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "マスカレードボール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/akiten/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ドウデュース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/akiten/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "イクイノックス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/akiten/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "イクイノックス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/akiten/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }

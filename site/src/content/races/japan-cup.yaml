@@ -39,6 +39,34 @@
     }
   ],
   "next": null,
-  "results": [],
+  "jraCode": "jc",
+  "jraResultCode": "jc",
+  "results": [
+    {
+      "year": 2026,
+      "first": "オンブズマン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html"
+    },
+    {
+      "year": 2025,
+      "first": "カランダガン",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html"
+    },
+    {
+      "year": 2024,
+      "first": "ドウデュース",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html"
+    },
+    {
+      "year": 2023,
+      "first": "イクイノックス",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html"
+    },
+    {
+      "year": 2022,
+      "first": "ヴェラアズール",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html"
+    }
+  ],
   "updatedAt": "2026-12-18"
 }
