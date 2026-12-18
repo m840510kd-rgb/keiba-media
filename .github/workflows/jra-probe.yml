@@ -1,0 +1,24 @@
+name: JRA probe (debug)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch sample pages
+        run: |
+          mkdir out
+          UA="Mozilla/5.0 (compatible; keiba-hakusho-bot/1.0; +https://keiba-hakusho.com/)"
+          get() { curl -sL -A "$UA" -m 30 -o "out/$1" -w "$1 %{http_code} %{size_download}\n" "$2"; sleep 2; }
+          get arima-syutsuba.html https://www.jra.go.jp/keiba/g1/arima/syutsuba.html
+          get takara-syutsuba.html https://www.jra.go.jp/keiba/g1/takara/syutsuba.html
+          get takara-index.html https://www.jra.go.jp/datafile/seiseki/g1/takara/index.html
+          get takara2026.html https://www.jra.go.jp/datafile/seiseki/g1/takara/takara2026.html
+          get g1-2026.html https://www.jra.go.jp/datafile/seiseki/replay/2026/g1.html
+          get g1-2025.html https://www.jra.go.jp/datafile/seiseki/replay/2025/g1.html
+          get keiba-g1.html https://www.jra.go.jp/keiba/g1/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jra
+          path: out
