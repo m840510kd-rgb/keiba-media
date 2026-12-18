@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { upcomingOrder } from '../../lib/races';
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const races = upcomingOrder((await getCollection('races')).map((e) => e.data), today);
+---
+<Base title="重賞レースの初心者ガイド一覧" description="有馬記念や日本ダービーなど、JRAのG1レースを初心者向けに解説。コースの特徴や馬券の買い方、出走馬をまとめています。" path="/races/">
+  <h1>重賞レースの初心者ガイド</h1>
+  <p class="disc">JRAのG1レースを、これから行われる順に並べています。各ページでコースの特徴や馬券の買い方、出走馬(JRA発表後)を確認できます。</p>
+  <ol class="cal">
+    {races.map((r) => (
+      <li data-race={r.slug}>
+        <a href={`/races/${r.slug}/`}>
+          <span class="when">{r.next && r.next.date >= today ? r.next.date.slice(5).replace('-', '/') : `${r.month}月`}</span>
+          <span class="what"><strong>{r.name}</strong><small>{r.racecourse} {r.surface}{r.distance}m・{r.conditions}</small></span>
+          <span class="g">{r.grade}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>
+<style>
+  .cal { list-style:none; padding:0; margin:16px 0 0; border-top:1px solid var(--line); }
+  .cal a { display:grid; grid-template-columns:56px 1fr auto; gap:12px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
+  .when { font-family:var(--serif); font-weight:800; color:var(--turf); font-size:17px; }
+  .what strong { display:block; font-size:16px; }
+  .what small { color:var(--sub); font-size:12px; }
+  .g { font-size:11px; font-weight:700; color:#fff; background:var(--turf); border-radius:4px; padding:2px 6px; }
+</style>

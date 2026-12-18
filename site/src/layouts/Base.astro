@@ -7,8 +7,9 @@ const NAV = [
   { href: '/ranking/', label: 'おすすめ' },
   { href: '/ranking/popular/', label: '人気' },
   { href: '/sites/', label: '予想サイト一覧' },
+  { href: '/races/', label: '重賞ガイド' },
 ];
-const current = (href: string) => path === href || (href === '/sites/' && path.startsWith('/sites/'));
+const current = (href: string) => path === href || (['/sites/', '/races/'].includes(href) && path.startsWith(href));
 const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
 ---
 <!doctype html>
@@ -57,7 +58,7 @@ const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
       .logo-sub { font-size:11px; color:#c8d9cf; }
       .tabs { background:var(--turf-2); }
       .tabs .wrap { display:flex; padding:0; }
-      .tabs a { flex:1; text-align:center; color:#fff; text-decoration:none; font-size:14px; font-weight:600; padding:11px 4px; border-bottom:3px solid transparent; }
+      .tabs a { flex:1; text-align:center; color:#fff; text-decoration:none; font-size:13px; font-weight:600; padding:11px 2px; white-space:nowrap; border-bottom:3px solid transparent; }
       .tabs a[aria-current="page"] { border-bottom-color:var(--gold); }
       main.wrap { padding-bottom:24px; }
       .disc { font-size:12px; color:var(--sub); line-height:1.6; }

@@ -7,10 +7,13 @@ import { rankSites } from '../lib/ranking';
 import { RANKING_DISCLOSURE } from '../lib/disclosure';
 import { popularSites } from '../lib/popular';
 import pop from '../data/popular.json';
+import { upcomingOrder } from '../lib/races';
 const all = (await getCollection('sites')).map((e) => e.data);
 const reco = rankSites(all).slice(0, 5);
 const popTop = popularSites(all, pop.items).slice(0, 5);
 const recent = [...all].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const nextRaces = upcomingOrder((await getCollection('races')).map((e) => e.data), today).slice(0, 3);
 const lastUpdated = recent[0]?.updatedAt ?? '';
 ---
 <Base title={`${SITE_NAME} | 競馬予想サイトの口コミ・評判と無料予想の検証`} description="競馬予想サイトの口コミ・評判、無料予想の戦績をまとめて比較できます。" path="/">
@@ -36,6 +39,10 @@ const lastUpdated = recent[0]?.updatedAt ?? '';
   <p class="disc">当サイト内のクリック数(直近{pop.periodDays}日)の多い順です。</p>
   <RankList items={popTop} page="top-popular" marker="data-top-popular" />
   <p class="all"><a href="/ranking/popular/">人気ランキングをすべて見る</a></p>
+
+  <h2>これからの重賞(初心者ガイド)</h2>
+  <ul class="news" data-top-races>{nextRaces.map((r) => <li><a href={`/races/${r.slug}/`}><time>{r.next && r.next.date >= today ? r.next.date : `${r.month}月`}</time>{r.name}を初心者向けに解説</a></li>)}</ul>
+  <p class="all"><a href="/races/">重賞ガイドをすべて見る</a></p>
 
   <h2>新着の検証</h2>
   <ul class="news">{recent.map((s) => <li><a href={`/sites/${s.slug}/`}><time>{s.updatedAt}</time>{s.name}の口コミ・評判と無料予想の検証</a></li>)}</ul>

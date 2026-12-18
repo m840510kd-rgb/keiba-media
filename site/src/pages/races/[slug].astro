@@ -1,0 +1,127 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RankList from '../../components/RankList.astro';
+import { rankSites } from '../../lib/ranking';
+import { BET_TYPES } from '../../lib/races';
+
+export async function getStaticPaths() {
+  const all = await getCollection('races');
+  return all.map((e) => ({ params: { slug: e.data.slug }, props: { entry: e } }));
+}
+interface Props { entry: CollectionEntry<'races'> }
+const r = Astro.props.entry.data;
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const upcoming = r.next && r.next.date >= today ? r.next : null;
+const sites = rankSites((await getCollection('sites')).map((e) => e.data)).slice(0, 3);
+const results = [...r.results].sort((a, b) => b.date.localeCompare(a.date));
+const site = Astro.site!;
+const title = `${r.name}を初心者向けに解説｜買い方・コース・出走馬`;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', site).href },
+    { '@type': 'ListItem', position: 2, name: '重賞ガイド', item: new URL('/races/', site).href },
+    { '@type': 'ListItem', position: 3, name: r.name, item: new URL(`/races/${r.slug}/`, site).href },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const aka = r.aliases.length ? `(${r.aliases.join('・')})` : '';
+---
+<Base title={title} description={`${r.name}${aka}を初心者向けに解説。${r.racecourse}${r.surface}${r.distance}mのコースの特徴、馬券の買い方、出走馬をまとめています。`} path={`/races/${r.slug}/`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
+  <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a> › <a href="/races/">重賞ガイド</a> › {r.name}</nav>
+  <h1>{r.name}を初心者向けに解説</h1>
+  <p class="updated">最終更新 <time datetime={r.updatedAt}>{r.updatedAt}</time></p>
+
+  <section class="facts" aria-label={`${r.name}の基本情報`}>
+    <dl>
+      <div><dt>格付け</dt><dd>{r.grade}</dd></div>
+      <div><dt>開催時期</dt><dd>{upcoming ? upcoming.date : r.season}</dd></div>
+      <div><dt>コース</dt><dd>{r.racecourse} {r.surface}{r.distance}m</dd></div>
+      <div><dt>出走条件</dt><dd>{r.conditions}</dd></div>
+    </dl>
+  </section>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#about">概要</a><a href="#course">コース</a><a href="#buy">買い方</a><a href="#entries">出走馬</a><a href="#results">過去の結果</a><a href="#tips">無料予想</a><a href="#faq">よくある質問</a>
+  </nav>
+
+  <h2 id="about">{r.name}とは</h2>
+  <p>{r.lead}</p>
+
+  <h2 id="course">{r.name}のコース({r.racecourse}{r.surface}{r.distance}m)</h2>
+  <p class="note">{r.layout}</p>
+  <ul class="pts">{r.courseNotes.map((t) => <li>{t}</li>)}</ul>
+
+  <h2 id="buy">初心者向け {r.name}の馬券の買い方</h2>
+  <ul class="pts">{r.beginnerPoints.map((t) => <li>{t}</li>)}</ul>
+  <div class="table-scroll">
+    <table class="bets">
+      <thead><tr><th>券種</th><th>当て方</th><th>難しさ</th></tr></thead>
+      <tbody>{BET_TYPES.map((b) => <tr><th>{b.name}</th><td>{b.how}</td><td>{b.level}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2 id="entries">{r.name}の出走馬</h2>
+  {upcoming && upcoming.entries.length > 0 ? (
+    <>
+      <p class="note">{upcoming.date} 開催。JRAの発表をもとに掲載しています。</p>
+      <div class="table-scroll">
+        <table data-entries>
+          <thead><tr><th>馬番</th><th>馬名</th><th>騎手</th></tr></thead>
+          <tbody>{upcoming.entries.map((e) => <tr><td>{e.no ?? '-'}</td><td>{e.horse}</td><td>{e.jockey ?? '-'}</td></tr>)}</tbody>
+        </table>
+      </div>
+      {upcoming.sourceUrl && <p class="src">出典: <a href={upcoming.sourceUrl} rel="nofollow">JRA</a></p>}
+    </>
+  ) : (
+    <p class="empty">出走馬は、JRAがレースの週に出馬表を発表したあとに掲載します。</p>
+  )}
+
+  <h2 id="results">{r.name}の過去の結果</h2>
+  {results.length > 0 ? (
+    <div class="table-scroll">
+      <table data-results>
+        <thead><tr><th>開催日</th><th>1着</th><th>2着</th><th>3着</th></tr></thead>
+        <tbody>{results.map((x) => <tr><td>{x.date}</td><td>{x.first}</td><td>{x.second ?? '-'}</td><td>{x.third ?? '-'}</td></tr>)}</tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="empty">レース後に、JRAが発表した着順を掲載します。</p>
+  )}
+
+  <h2 id="tips">{r.name}の無料予想をチェック</h2>
+  <p>自分で予想するのが不安なら、まずは予想サイトの無料予想と見比べてみるのもひとつの方法です。当サイトで紹介している予想サイトの一部です。</p>
+  <p class="disc">掲載順は、広告主との提携条件などを考慮して当サイトが決定しています。</p>
+  <RankList items={sites} page={`races/${r.slug}`} marker="data-race-reco" />
+  <p class="all"><a href="/ranking/">ほかの予想サイトも見る</a></p>
+
+  <h2 id="faq">よくある質問</h2>
+  <div class="faq">{r.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  <p class="note">馬券は20歳以上の方が自分の責任で購入してください。</p>
+</Base>
+<style>
+  .crumb { font-size:12px; color:var(--sub); margin-top:12px; }
+  .crumb a { color:var(--sub); }
+  .updated, .note, .src { font-size:13px; color:var(--sub); margin:0; }
+  .facts { margin:16px 0; border:1px solid var(--line); border-top:3px solid var(--turf); border-radius:0 0 8px 8px; padding:4px 14px; }
+  .facts dl { display:grid; grid-template-columns:1fr 1fr; margin:0; }
+  .facts dl div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .facts dl div:nth-last-child(-n+2) { border-bottom:0; }
+  .facts dt { font-size:12px; color:var(--sub); }
+  .facts dd { margin:0; font-family:var(--serif); font-weight:800; font-size:16px; color:var(--turf); }
+  .toc { display:flex; gap:8px; overflow-x:auto; padding:4px 16px 8px; margin:8px -16px 0; scrollbar-width:none; }
+  .toc a { flex:none; font-size:13px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--turf); text-decoration:none; background:#fff; }
+  .pts { padding-left:1.2em; }
+  .pts li { margin:6px 0; }
+  .pts li::marker { color:var(--gold); }
+  .bets th[scope], .bets tbody th { white-space:nowrap; text-align:left; }
+  .empty { color:var(--sub); font-size:14px; background:var(--mist); padding:12px 14px; border-radius:6px; }
+  .all { text-align:right; font-size:14px; }
+  .faq details { border-bottom:1px solid var(--line); }
+  .faq summary { cursor:pointer; padding:14px 28px 14px 0; font-weight:700; list-style:none; position:relative; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:'+'; position:absolute; right:4px; top:10px; font-size:22px; color:var(--turf); }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq details p { margin:0 0 14px; font-size:15px; }
+</style>
