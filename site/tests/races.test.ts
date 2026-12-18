@@ -8,8 +8,8 @@ import { findBannedPhrases } from '../src/lib/lint-copy';
 const dir = join(__dirname, '..', 'src', 'content', 'races');
 
 describe('race guides content', () => {
-  it('has the 24 flat G1 races', () => {
-    expect(readdirSync(dir).filter((f) => f.endsWith('.yaml')).length).toBeGreaterThanOrEqual(24);
+  it('has the flat G1 (24) and G2/G3 races', () => {
+    expect(readdirSync(dir).filter((f) => f.endsWith('.yaml')).length).toBeGreaterThanOrEqual(130);
   });
   it('contains no banned phrases', () => {
     for (const f of readdirSync(dir)) expect(findBannedPhrases(readFileSync(join(dir, f), 'utf-8')), f).toEqual([]);
@@ -46,7 +46,7 @@ describe('/races/arima-kinen/', () => {
 
 describe('/races/ and top', () => {
   it('lists every race', () => {
-    expect((html('races/index.html').match(/data-race=/g) ?? []).length).toBeGreaterThanOrEqual(24);
+    expect((html('races/index.html').match(/data-race=/g) ?? []).length).toBeGreaterThanOrEqual(130);
   });
   it('top shows upcoming races and nav has the guide tab', () => {
     const h = html('index.html');
@@ -60,5 +60,13 @@ describe('past winners', () => {
     const h = html('races/japan-cup/index.html');
     expect(h).toContain('data-results');
     expect(h).toContain('https://www.jra.go.jp/datafile/seiseki/g1/jc/index.html');
+  });
+});
+
+describe('G2/G3 page', () => {
+  it('renders a trial race with its target G1', () => {
+    const h = html('races/tulip-sho/index.html');
+    expect(h).toContain('桜花賞のトライアルレース');
+    expect(h).toContain('G2');
   });
 });

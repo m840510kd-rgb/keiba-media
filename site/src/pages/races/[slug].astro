@@ -76,7 +76,7 @@ const aka = r.aliases.length ? `(${r.aliases.join('・')})` : '';
       {upcoming.sourceUrl && <p class="src">出典: <a href={upcoming.sourceUrl} rel="nofollow">JRA</a></p>}
     </>
   ) : (
-    <p class="empty">出走馬は、JRAがレースの週に出馬表を発表したあとに掲載します。</p>
+    <p class="empty">{r.jraCode ? '出走馬は、JRAがレースの週に出馬表を発表したあとに掲載します。' : '出走馬は、JRAがレースの週に発表する出馬表でご確認ください。'}</p>
   )}
 
   <h2 id="results">{r.name}の過去の{placed ? '結果' : '優勝馬'}</h2>
@@ -88,7 +88,7 @@ const aka = r.aliases.length ? `(${r.aliases.join('・')})` : '';
           <tbody>{results.map((x) => <tr><td>{x.year}年</td><td>{x.first}</td>{placed && <><td>{x.second ?? '-'}</td><td>{x.third ?? '-'}</td></>}</tr>)}</tbody>
         </table>
       </div>
-      <p class="src">出典: <a href={`https://www.jra.go.jp/datafile/seiseki/g1/${r.jraResultCode}/index.html`} rel="nofollow">JRA 過去のGI成績</a></p>
+      {r.jraResultCode ? <p class="src">出典: <a href={`https://www.jra.go.jp/datafile/seiseki/g1/${r.jraResultCode}/index.html`} rel="nofollow">JRA 過去のGI成績</a></p> : <p class="src">出典: JRA</p>}
     </>
   ) : (
     <p class="empty">レース後に、JRAが発表した結果を掲載します。</p>
