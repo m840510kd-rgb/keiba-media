@@ -20,5 +20,8 @@ database_name = "keiba-media"
 database_id = "2b13dd47-55dc-4900-a178-d2a760485540"
 migrations_dir = "worker/migrations"
 
+[triggers]
+crons = ["0 19 * * *"] # 毎日 4:00 JST: 保存期間を過ぎた計測記録の削除
+
 [observability]
 enabled = true

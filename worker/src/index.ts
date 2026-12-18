@@ -3,6 +3,7 @@ import { go } from './go';
 import { imp } from './imp';
 import { popular } from './popular';
 import { SITES } from './sites.generated';
+import { purgeOld } from './purge';
 
 export async function handle(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
@@ -14,4 +15,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   return new Response('Not Found', { status: 404 });
 }
 
-export default { fetch: handle } satisfies ExportedHandler<Env>;
+export default {
+  fetch: handle,
+  // 毎日 4:00 JST に保存期間(13か月)を過ぎた記録を削除する
+  scheduled: (_event, env, ctx) => { ctx.waitUntil(purgeOld(env)); },
+} satisfies ExportedHandler<Env>;
