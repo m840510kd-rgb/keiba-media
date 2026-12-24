@@ -12,7 +12,10 @@ routes = [
 [assets]
 directory = "site/dist"
 not_found_handling = "404-page"
-run_worker_first = ["/go/*", "/api/*"]
+binding = "ASSETS"
+# www付き・http のURLを正規URLへ転送するため、ページは Worker を先に通す。
+# 画像・CSS などは Worker を通さず直接配信する(Worker の実行回数の節約)
+run_worker_first = ["/*", "!/_astro/*", "!/shots/*"]
 
 [[d1_databases]]
 binding = "DB"
@@ -25,3 +28,6 @@ crons = ["0 19 * * *"] # 毎日 4:00 JST: 保存期間を過ぎた計測記録�
 
 [observability]
 enabled = true
+
+[dev]
+host = "localhost" # ローカル確認時に本番ホスト扱いになって転送されるのを防ぐ
