@@ -4,6 +4,7 @@ import { imp } from './imp';
 import { popular } from './popular';
 import { SITES } from './sites.generated';
 import { purgeOld } from './purge';
+import { canonicalUrl } from './canonical';
 
 export async function handle(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
@@ -12,7 +13,11 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   if (m && req.method === 'GET') return go(req, env, m[1], sites);
   if (url.pathname === '/api/imp' && req.method === 'POST') return imp(req, env);
   if (url.pathname === '/api/popular' && req.method === 'GET') return popular(env);
-  return new Response('Not Found', { status: 404 });
+  // /go/ と /api/ は計測の取りこぼしを防ぐため、www付き・http でも転送せずその場で処理する
+  if (/^\/(go|api)\//.test(url.pathname)) return new Response('Not Found', { status: 404 });
+  const to = canonicalUrl(url);
+  if (to) return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'max-age=3600' } });
+  return env.ASSETS.fetch(req);
 }
 
 export default {
