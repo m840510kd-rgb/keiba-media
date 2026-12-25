@@ -38,8 +38,89 @@
   ],
   "next": {
     "date": "2026-12-27",
-    "entries": [],
-    "sourceUrl": "https://www.jra.go.jp/keiba/g1/arima.html"
+    "entries": [
+      {
+        "no": 1,
+        "horse": "クロワデュノール",
+        "jockey": "C.デムーロ"
+      },
+      {
+        "no": 2,
+        "horse": "ダノンデサイル",
+        "jockey": "戸崎 圭太"
+      },
+      {
+        "no": 3,
+        "horse": "エコロディノス",
+        "jockey": "田口 貫太"
+      },
+      {
+        "no": 4,
+        "horse": "アドマイヤテラ",
+        "jockey": "岩田 康誠"
+      },
+      {
+        "no": 5,
+        "horse": "ファミリータイム",
+        "jockey": "菅原 明良"
+      },
+      {
+        "no": 6,
+        "horse": "ヴェルテンベルク",
+        "jockey": "横山 典弘"
+      },
+      {
+        "no": 7,
+        "horse": "コスモキュランダ",
+        "jockey": "丹内 祐次"
+      },
+      {
+        "no": 8,
+        "horse": "メイショウタバル",
+        "jockey": "武 豊"
+      },
+      {
+        "no": 9,
+        "horse": "スティンガーグラス",
+        "jockey": "T.マーカンド"
+      },
+      {
+        "no": 10,
+        "horse": "マスカレードボール",
+        "jockey": "C.ルメール"
+      },
+      {
+        "no": 11,
+        "horse": "レガレイラ",
+        "jockey": "岩田 望来"
+      },
+      {
+        "no": 12,
+        "horse": "ヘデントール",
+        "jockey": "A.プーシャン"
+      },
+      {
+        "no": 13,
+        "horse": "ロブチェン",
+        "jockey": "松山 弘平"
+      },
+      {
+        "no": 14,
+        "horse": "ジュウリョクピエロ",
+        "jockey": "今村 聖奈"
+      },
+      {
+        "no": 15,
+        "horse": "バステール",
+        "jockey": "川田 将雅"
+      },
+      {
+        "no": 16,
+        "horse": "ゴリアット",
+        "jockey": "C.スミヨン"
+      }
+    ],
+    "sourceUrl": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605081120261227/D3"
   },
   "jraCode": "arima",
   "jraResultCode": "arima",
@@ -70,5 +151,5 @@
       "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/arima/index.html"
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-25"
 }
