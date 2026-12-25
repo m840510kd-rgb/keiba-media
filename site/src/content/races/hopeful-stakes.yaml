@@ -39,8 +39,94 @@
   ],
   "next": {
     "date": "2026-12-26",
-    "entries": [],
-    "sourceUrl": "https://www.jra.go.jp/keiba/g1/hopeful.html"
+    "entries": [
+      {
+        "no": 1,
+        "horse": "ノヴァヴェローチェ",
+        "jockey": "北村 友一"
+      },
+      {
+        "no": 2,
+        "horse": "オンユアマークス",
+        "jockey": "武 豊"
+      },
+      {
+        "no": 3,
+        "horse": "デアグランツ",
+        "jockey": "浜中 俊"
+      },
+      {
+        "no": 4,
+        "horse": "ショウナンガレオン",
+        "jockey": "鮫島 克駿"
+      },
+      {
+        "no": 5,
+        "horse": "トロカアニマダ",
+        "jockey": "横山 武史"
+      },
+      {
+        "no": 6,
+        "horse": "サトノセブンス",
+        "jockey": "坂井 瑠星"
+      },
+      {
+        "no": 7,
+        "horse": "ベルウッドディープ",
+        "jockey": "丹内 祐次"
+      },
+      {
+        "no": 8,
+        "horse": "ポルトブルー",
+        "jockey": "西村 淳也"
+      },
+      {
+        "no": 9,
+        "horse": "オンザボー",
+        "jockey": "A.プーシャン"
+      },
+      {
+        "no": 10,
+        "horse": "キャピタルストーン",
+        "jockey": "大野 拓弥"
+      },
+      {
+        "no": 11,
+        "horse": "スタースポット",
+        "jockey": "C.ルメール"
+      },
+      {
+        "no": 12,
+        "horse": "ショウナンバトレニ",
+        "jockey": "松山 弘平"
+      },
+      {
+        "no": 13,
+        "horse": "アゴルディーノ",
+        "jockey": "横山 和生"
+      },
+      {
+        "no": 14,
+        "horse": "ダノンカンタービレ",
+        "jockey": "岩田 望来"
+      },
+      {
+        "no": 15,
+        "horse": "ソブリオ",
+        "jockey": "C.デムーロ"
+      },
+      {
+        "no": 16,
+        "horse": "アラータス",
+        "jockey": "丸田 恭介"
+      },
+      {
+        "no": 17,
+        "horse": "イドム",
+        "jockey": "松本 大輝"
+      }
+    ],
+    "sourceUrl": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0106202605071120261226/A3"
   },
   "jraCode": "hopeful",
   "jraResultCode": "hopeful",
@@ -71,5 +157,5 @@
       "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/index.html"
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-25"
 }
