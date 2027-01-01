@@ -36,10 +36,13 @@
       "a": "出走馬は、JRAがレースの週に発表する出馬表で確認できます。"
     }
   ],
-  "next": {
-    "date": "2026-12-26",
-    "entries": []
-  },
-  "results": [],
-  "updatedAt": "2026-12-18"
+  "next": null,
+  "results": [
+    {
+      "year": 2026,
+      "first": "ダイヤモンドノット",
+      "sourceUrl": "https://www.jra.go.jp/datafile/seiseki/replay/2026/114.html"
+    }
+  ],
+  "updatedAt": "2027-01-01"
 }
